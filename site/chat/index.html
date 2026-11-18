@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
-  <script id="selira-cdn-shim">/* Media from cdn.selira.ai instead of pub-…r2.dev (same R2 bucket), and from selira.ai/m/ (Cloud Connector to the same bucket) when a network blocks the cdn host too: Vodafone TR and part of Türk Telekom showed no images on either (2026-10-21). Stored URLs stay r2.dev; only what the page shows is rewritten. */(function(){var A='https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev',B='https://cdn.selira.ai',C='/m';function f(u){return typeof u==='string'&&u.indexOf(A)!==-1?u.split(A).join(B):u}window.seliraCdn=f;var T={IMG:1,VIDEO:1,SOURCE:1};function fix(el){if(!el||el.nodeType!==1)return;var n=el.tagName,v;if(T[n]){v=el.getAttribute('src');if(v&&v.indexOf(A)!==-1)el.setAttribute('src',f(v));v=el.getAttribute('srcset');if(v&&v.indexOf(A)!==-1)el.setAttribute('srcset',f(v));if(n==='VIDEO'){v=el.getAttribute('poster');if(v&&v.indexOf(A)!==-1)el.setAttribute('poster',f(v))}}v=el.getAttribute('style');if(v&&v.indexOf(A)!==-1)el.setAttribute('style',f(v))}function walk(r){fix(r);if(r.querySelectorAll){var l=r.querySelectorAll('img,video,source,[style*="r2.dev"]');for(var i=0;i<l.length;i++)fix(l[i])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset','poster','style']})}catch(e){}var sent=0;document.addEventListener('error',function(e){var el=e.target;if(!el||!T[el.tagName]||el.getAttribute('data-m-fallback'))return;var v=el.getAttribute('src')||'';if(v.indexOf(B+'/')!==0)return;el.setAttribute('data-m-fallback','1');el.setAttribute('src',C+v.slice(B.length));if(el.tagName==='SOURCE'&&el.parentNode&&el.parentNode.load)try{el.parentNode.load()}catch(x){}if(!sent++)try{if(typeof gtag==='function')gtag('event','media_fallback_m',{host:'cdn'})}catch(x){}},true)})();</script>
-  <script src="/_ext/analytics.ahrefs.com/analytics.js" data-key="azs03mttHpNAGmHmOxgtzA" async=""></script>
+  <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.fbq=window.fbq||function(){};</script>
+  <script id="trolly-cdn-shim">(function(){window.seliraCdn=function(u){return u};})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Stop mobile browsers auto-linkifying companion names / message text as
@@ -13,18 +13,11 @@
        preconnect the first request pays ~200ms for handshake before
        the byte stream starts. Particularly visible on mobile chat
        where the thumb strip's uncens take 1–2s to first paint. -->
-  <link rel="preconnect" href="https://cdn.selira.ai" crossorigin="">
-  <link rel="dns-prefetch" href="https://cdn.selira.ai">
   <!-- Warm critical third-party origins so first paint isn't blocked on
        fresh DNS + TLS handshakes. Each saves ~100–200ms on the first
        request to that origin. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://connect.facebook.net">
-  <link rel="dns-prefetch" href="https://cdn.firstpromoter.com">
-
   <!-- Ask for the Supabase config now instead of after the document lands.
        Nothing here reads the answer; the point is that it is already in the
        HTTP cache by the time something wants it.
@@ -136,13 +129,8 @@
   </script>
 
   <!-- Google Analytics -->
-  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XZXX201WKD"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XZXX201WKD');
-  </script>
+    </script>
   
   <!-- Auth0 Authentication System -->
   <!-- Supabase Authentication System -->
@@ -1238,7 +1226,7 @@
       .chat-messages { padding-bottom: max(40px, env(safe-area-inset-bottom, 0) + 32px); }
     }
     /* Wide desktop: hold the conversation to a reading width and centre it, the
-       way Secrets/OurDream do. Without this the thread stretches the full column
+       way Trolly/OurDream do. Without this the thread stretches the full column
        while the bubbles and generated images stay hard left, so a 1500px screen
        showed a picture in the left third and 600px of empty background beside it.
        Done with gutters rather than a max-width on the children so a user bubble
@@ -3608,34 +3596,13 @@
   n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1155600863117016');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=1155600863117016&ev=PageView&noscript=1"
-  /></noscript>
+</script>
   <!-- End Meta Pixel Code -->
 
-  <!-- Facebook Pixel Event Tracking -->
-  <script src="/js/facebook-pixel-events.js?v=20260409" defer=""></script>
+
   <script src="/js/google-analytics-events.js?v=20260409" defer=""></script>
 
-  <!-- FirstPromoter Tracking Script -->
-  <script>(function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
-  fpr("init", {cid:"20yp5m1k"}); fpr("click");
-  // Capture ?fpr= URL param into storage as a fallback for when cookies aren't readable (Safari ITP, incognito).
-  try {
-    var fprMatch = (window.location.search || '').match(/[?&]fpr=([^&]+)/);
-    if (fprMatch && fprMatch[1]) {
-      var fprRefId = decodeURIComponent(fprMatch[1]);
-      sessionStorage.setItem('fpr_ref_id', fprRefId);
-      try { localStorage.setItem('fpr_ref_id', fprRefId); } catch(e) {}
-    }
-  } catch(e) {}
-  </script>
-  <script src="/_ext/cdn.firstpromoter.com/fpr.js" async=""></script>
-  <!-- End FirstPromoter Tracking Script -->
+  
 
   <!-- 25K Milestone Celebration — shown once for newly registered users on first chat landing -->
   <style>
@@ -4573,8 +4540,8 @@
     </script>
 
     <main class="chat-main">
-      <!-- Members-only Secrets offer. Shown only when body has chat-user-is-member (paid plan,
-           set further down in this file). Affiliate link: FirstPromoter fpr=bnx, sub-id chat-banner-member. -->
+      <!-- Members-only Member offer. Shown only when body has chat-user-is-member (paid plan,
+
       <style>
         body:not(.chat-user-is-member) .chat-sx-banner { display: none !important; }
       </style>
@@ -5444,7 +5411,7 @@
     // ever PRE-FILLS caches; it never owns them.
     // ⛔ DISABLED 2026-08-07 — measured net-negative. Flip to true to restore.
     //
-    // Measured against production (selira.ai, warm, best of repeated runs):
+    // Measured against production (trolly.local, warm, best of repeated runs):
     //   the three leaves fetched in parallel by the browser   ~960 ms
     //   selira-chat-bootstrap, anonymous                     ~1030 ms
     //   selira-chat-bootstrap, logged-in user          2150 - 3550 ms
@@ -9979,10 +9946,10 @@
             name: char.Name || 'Unknown',
             title: char.Character_Title || '',
             description: char.Character_Description || '',
-            avatar: char.Avatar_URL ? char.Avatar_URL.replace('narrin.ai', 'selira.ai') : null,
-            avatar_url_2: (char.Avatar_URL_2 || char.avatar_url_2) ? (char.Avatar_URL_2 || char.avatar_url_2).replace('narrin.ai', 'selira.ai') : null,
-            avatar_url_3: (char.Avatar_URL_3 || char.avatar_url_3) ? (char.Avatar_URL_3 || char.avatar_url_3).replace('narrin.ai', 'selira.ai') : null,
-            ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, char['avatar_url_'+i] ? char['avatar_url_'+i].replace('narrin.ai', 'selira.ai') : null])),
+            avatar: char.Avatar_URL ? char.Avatar_URL.replace('narrin.ai', 'trolly.local') : null,
+            avatar_url_2: (char.Avatar_URL_2 || char.avatar_url_2) ? (char.Avatar_URL_2 || char.avatar_url_2).replace('narrin.ai', 'trolly.local') : null,
+            avatar_url_3: (char.Avatar_URL_3 || char.avatar_url_3) ? (char.Avatar_URL_3 || char.avatar_url_3).replace('narrin.ai', 'trolly.local') : null,
+            ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, char['avatar_url_'+i] ? char['avatar_url_'+i].replace('narrin.ai', 'trolly.local') : null])),
             ...Object.fromEntries(['avatar_url_uncen', ...Array.from({length: 19}, (_, i) => `avatar_url_uncen_${i + 2}`)].map(k => [k, char[k] || null])),
             avatar_url_uncen_2: char.avatar_url_uncen_2 || null,
             avatar_url_uncen_3: char.avatar_url_uncen_3 || null,
@@ -9990,7 +9957,7 @@
             slug: char.Slug || (char.Name ? char.Name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : 'unknown'),
             creator: char.Created_by || char.Nickname || 'Selira',
             tags: Array.isArray(char.Tags) ? char.Tags.slice(0, 11) : (char.Tags || '').toString().split(',').filter(Boolean).slice(0, 11), // Get real tags
-            character_url: char.Character_URL ? char.Character_URL.replace('narrin.ai', 'selira.ai') : null,
+            character_url: char.Character_URL ? char.Character_URL.replace('narrin.ai', 'trolly.local') : null,
             // Add appearance data - support both lowercase and capitalized field names
             companion_type: char.companion_type || char.Companion_Type || char['Companion Type'],
             sex: char.sex || char.Sex || char.Gender,
@@ -10265,10 +10232,10 @@
                 name: airtableChar.Name || 'Unknown',
                 title: airtableChar.Character_Title || '',
                 description: airtableChar.Character_Description || '',
-                avatar: airtableChar.Avatar_URL ? airtableChar.Avatar_URL.replace('narrin.ai', 'selira.ai') : null,
-                avatar_url_2: (airtableChar.Avatar_URL_2 || airtableChar.avatar_url_2) ? (airtableChar.Avatar_URL_2 || airtableChar.avatar_url_2).replace('narrin.ai', 'selira.ai') : null,
-                avatar_url_3: (airtableChar.Avatar_URL_3 || airtableChar.avatar_url_3) ? (airtableChar.Avatar_URL_3 || airtableChar.avatar_url_3).replace('narrin.ai', 'selira.ai') : null,
-                ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, airtableChar['avatar_url_'+i] ? airtableChar['avatar_url_'+i].replace('narrin.ai', 'selira.ai') : null])),
+                avatar: airtableChar.Avatar_URL ? airtableChar.Avatar_URL.replace('narrin.ai', 'trolly.local') : null,
+                avatar_url_2: (airtableChar.Avatar_URL_2 || airtableChar.avatar_url_2) ? (airtableChar.Avatar_URL_2 || airtableChar.avatar_url_2).replace('narrin.ai', 'trolly.local') : null,
+                avatar_url_3: (airtableChar.Avatar_URL_3 || airtableChar.avatar_url_3) ? (airtableChar.Avatar_URL_3 || airtableChar.avatar_url_3).replace('narrin.ai', 'trolly.local') : null,
+                ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, airtableChar['avatar_url_'+i] ? airtableChar['avatar_url_'+i].replace('narrin.ai', 'trolly.local') : null])),
                 ...Object.fromEntries(['avatar_url_uncen', ...Array.from({length: 19}, (_, i) => `avatar_url_uncen_${i + 2}`)].map(k => [k, character[k] || null])),
                 avatar_url_uncen_2: character.avatar_url_uncen_2 || null,
                 avatar_url_uncen_3: character.avatar_url_uncen_3 || null,
@@ -11029,7 +10996,7 @@
       try {
         const user = window.getCurrentUser ? window.getCurrentUser() : null;
         if (!user?.email || !user?.id) return;
-        // Secrets gate: the counter is bumped by selira-save-chat; check a little later.
+        // Access gate: the counter is bumped by selira-save-chat; check a little later.
         setTimeout(() => { if (window.sxGateCheck) window.sxGateCheck(user.email, 'chat'); }, 2500);
         fetch('/.netlify/functions/selira-save-chat', {
           method: 'POST',
@@ -12030,10 +11997,10 @@
               name: character.Name || 'Unknown',
               title: character.Character_Title || '',
               description: character.Character_Description || '',
-              avatar: character.Avatar_URL ? character.Avatar_URL.replace('narrin.ai', 'selira.ai') : null,
-              avatar_url_2: (character.Avatar_URL_2 || character.avatar_url_2) ? (character.Avatar_URL_2 || character.avatar_url_2).replace('narrin.ai', 'selira.ai') : null,
-              avatar_url_3: (character.Avatar_URL_3 || character.avatar_url_3) ? (character.Avatar_URL_3 || character.avatar_url_3).replace('narrin.ai', 'selira.ai') : null,
-              ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, character['avatar_url_'+i] ? character['avatar_url_'+i].replace('narrin.ai', 'selira.ai') : null])),
+              avatar: character.Avatar_URL ? character.Avatar_URL.replace('narrin.ai', 'trolly.local') : null,
+              avatar_url_2: (character.Avatar_URL_2 || character.avatar_url_2) ? (character.Avatar_URL_2 || character.avatar_url_2).replace('narrin.ai', 'trolly.local') : null,
+              avatar_url_3: (character.Avatar_URL_3 || character.avatar_url_3) ? (character.Avatar_URL_3 || character.avatar_url_3).replace('narrin.ai', 'trolly.local') : null,
+              ...Object.fromEntries([4,5,6,7,8,9,10,11,12].map(i => ['avatar_url_'+i, character['avatar_url_'+i] ? character['avatar_url_'+i].replace('narrin.ai', 'trolly.local') : null])),
               ...Object.fromEntries(['avatar_url_uncen', ...Array.from({length: 19}, (_, i) => `avatar_url_uncen_${i + 2}`)].map(k => [k, character[k] || null])),
               avatar_url_uncen_2: character.avatar_url_uncen_2 || null,
               avatar_url_uncen_3: character.avatar_url_uncen_3 || null,
@@ -12041,7 +12008,7 @@
               slug: character.Slug || characterSlug,
               creator: character.Created_by || 'Selira',
               tags: Array.isArray(character.Tags) ? character.Tags.slice(0, 11) : (character.Tags || '').toString().split(',').filter(Boolean).slice(0, 11),
-              character_url: character.Character_URL ? character.Character_URL.replace('narrin.ai', 'selira.ai') : null,
+              character_url: character.Character_URL ? character.Character_URL.replace('narrin.ai', 'trolly.local') : null,
               // Appearance traits for image generation
               companion_type: character.companion_type,
               sex: character.sex,
@@ -12654,7 +12621,7 @@
     // Try Again buttons after a failed gen. Typed "send me a picture" requests
     // never come here — they stay in the chat via handleImageRequest.
     async function requestImage() {
-      // Secrets gate: signed-in free users see the Secrets popup before they can ask for an image
+      // Access gate: signed-in free users see the Trolly popup before they can ask for an image
       // (once per session; logged-out visitors keep the signup modal).
       if (window.sxPreImageGate && await window.sxPreImageGate()) return;
       // Members Only gate — free users hitting an exclusive companion's
@@ -13607,7 +13574,7 @@
       // prompt, so we skip the user-message bubble and jump straight to
       // the AI spinner. Typed prompts still show the user message.
       const _fromButton = !!(opts && opts.fromButton);
-      // Secrets gate before an image request typed in the chat (same rule as requestImage)
+      // Access gate before an image request typed in the chat (same rule as requestImage)
       if (window.sxPreImageGate && await window.sxPreImageGate()) return;
 
       // Guests: EVERY image request must re-open the signup wall. Do this
@@ -14061,7 +14028,7 @@
 
         // Avatar resize was originally introduced to shrink the 2.5MB PNG
         // before sending to the backend — but R2 CORS doesn't allow the
-        // browser to fetch the avatar URL from localhost/selira.ai, so the
+        // browser to fetch the avatar URL from localhost/trolly.local, so the
         // resize ALWAYS fails with a CORS error and we fall back to URL
         // anyway. That fallback wastes 200-500ms per gen on the CORS
         // pre-flight + abort. Plus on the FaceID cache HIT path (~99% of
@@ -16097,12 +16064,12 @@
         ctx.closePath();
         ctx.fill();
 
-        // Add text "Selira.ai" in pink/purple using Playfair Display font
+        // Add text "Trolly.ai" in pink/purple using Playfair Display font
         ctx.fillStyle = '#ffd166'; // Pink/purple color
         ctx.font = 'bold 24px "Playfair Display", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Selira.ai', x + watermarkWidth / 2, y + watermarkHeight / 2);
+        ctx.fillText('Trolly.ai', x + watermarkWidth / 2, y + watermarkHeight / 2);
 
         console.log('Watermark added, converting to blob...');
 
@@ -16133,7 +16100,7 @@
       }
     }
 
-    // Download a clip WITH the Selira.ai watermark burned in.
+    // Download a clip WITH the Trolly.ai watermark burned in.
     //
     // Two things were broken. R2 serves the file but sends no
     // access-control-allow-origin, so the direct fetch is blocked; proxy-image
@@ -16216,7 +16183,7 @@
           ctx.font = `bold ${22 * scale}px Inter, Arial, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('Selira.ai', x + wmW / 2, y + wmH / 2);
+          ctx.fillText('Trolly.ai', x + wmW / 2, y + wmH / 2);
           ctx.restore();
         };
 
@@ -16919,7 +16886,7 @@
               </div>
               <p style="color: var(--text-secondary); font-size: 12px; margin-bottom: 16px;">
                 If you believe this is an error, you can appeal by emailing<br>
-                <a href="mailto:hello@selira.ai" style="color: var(--primary); font-weight: 600;">hello@selira.ai</a>
+                <a href="mailto:hello@trolly.local" style="color: var(--primary); font-weight: 600;">hello@trolly.local</a>
               </p>
             ` : `
               <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 10px; margin-bottom: 16px;">
@@ -18916,8 +18883,6 @@
 
 
   <script src="/js/curo-migration-popup.js?v=20260921a"></script>
-<script src="/js/sx-notice__b210edbc.js" defer></script>
-
 <script src="/js/trolly-config.js"></script>
 <script src="/js/trolly-upgrades.js"></script>
 </body></html>

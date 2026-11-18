@@ -183,7 +183,7 @@ function abLocaleVariant() {
 
 // GA4 drops any event that reaches the dataLayer before a gtag('config') for
 // the measurement ID. The pages defer gtag.js by 1s and only call config in its
-// onload, so measured live on selira.ai config lands ~1057ms AFTER the gate has
+// onload, so measured live on trolly.local config lands ~1057ms AFTER the gate has
 // already fired its exposure — and `typeof gtag === 'function'` does not catch
 // it, because gtag exists from the start and merely pushes into a queue that has
 // nowhere to go yet. That silently ate ~76% of the exposures, which is the

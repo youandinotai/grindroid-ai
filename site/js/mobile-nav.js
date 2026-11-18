@@ -208,7 +208,7 @@ function updateMobileNavAuthState(authDetail = null) {
 // Localized markets are served from /de, /nl, ... and every link below has a baked
 // counterpart there. Without this prefix the mobile logo and the whole menu dropped a
 // German visitor straight back onto the English site — tapping "Home" on /de/chat
-// landed on selira.ai/. Only paths in plainSlugs (scripts/i18n/build-market.js) get a
+// landed on trolly.local/. Only paths in plainSlugs (scripts/i18n/build-market.js) get a
 // localized bake, so anything outside that list must stay English or it 404s.
 const NAV_MARKETS = ['de', 'nl', 'fr', 'es', 'pt', 'pl', 'th', 'ja', 'it', 'sv', 'ko', 'tr', 'id'];
 const NAV_PREFIX = (function () {
@@ -317,8 +317,8 @@ function createMobileNav() {
 
           <!-- Footer Links Section -->
           <div class="mobile-footer-links">
-            <a href="https://t.me/seliraai" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">Telegram Selira AI<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-left:6px"><path d="M21.94 4.6 18.6 20.34c-.25 1.1-.9 1.38-1.83.86l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.16 9.4-8.49c.41-.36-.09-.56-.63-.2L5.18 13.1l-5-1.57c-1.09-.34-1.11-1.09.23-1.61l19.55-7.53c.9-.34 1.7.2 1.98 1.21z"/></svg></a>
-            <a href="https://discord.gg/87SzMpJ3MN" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">Discord Selira AI<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-left:6px"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.45 3a13.7 13.7 0 0 0-.62 1.27 18.27 18.27 0 0 0-5.67 0A13.6 13.6 0 0 0 8.55 3a19.74 19.74 0 0 0-4.88 1.37C.6 8.96-.24 13.45.17 17.87a19.9 19.9 0 0 0 6 3.03c.48-.66.91-1.36 1.28-2.1-.7-.26-1.37-.58-2.01-.96.17-.12.33-.25.49-.38a14.2 14.2 0 0 0 12.16 0c.16.13.32.26.49.38-.64.38-1.31.7-2.01.96.37.74.8 1.44 1.28 2.1a19.85 19.85 0 0 0 6-3.03c.49-5.12-.83-9.57-3.5-13.5ZM8.02 15.15c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42 2.17 1.09 2.15 2.42c0 1.33-.95 2.41-2.15 2.41Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42 2.17 1.09 2.15 2.42c0 1.33-.95 2.41-2.15 2.41Z"/></svg><span style="margin-left:6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;padding:1px 6px;border-radius:8px;vertical-align:1px">new</span></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">Telegram Selira AI<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-left:6px"><path d="M21.94 4.6 18.6 20.34c-.25 1.1-.9 1.38-1.83.86l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.16 9.4-8.49c.41-.36-.09-.56-.63-.2L5.18 13.1l-5-1.57c-1.09-.34-1.11-1.09.23-1.61l19.55-7.53c.9-.34 1.7.2 1.98 1.21z"/></svg></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">Discord Selira AI<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-left:6px"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.45 3a13.7 13.7 0 0 0-.62 1.27 18.27 18.27 0 0 0-5.67 0A13.6 13.6 0 0 0 8.55 3a19.74 19.74 0 0 0-4.88 1.37C.6 8.96-.24 13.45.17 17.87a19.9 19.9 0 0 0 6 3.03c.48-.66.91-1.36 1.28-2.1-.7-.26-1.37-.58-2.01-.96.17-.12.33-.25.49-.38a14.2 14.2 0 0 0 12.16 0c.16.13.32.26.49.38-.64.38-1.31.7-2.01.96.37.74.8 1.44 1.28 2.1a19.85 19.85 0 0 0 6-3.03c.49-5.12-.83-9.57-3.5-13.5ZM8.02 15.15c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42 2.17 1.09 2.15 2.42c0 1.33-.95 2.41-2.15 2.41Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42 2.17 1.09 2.15 2.42c0 1.33-.95 2.41-2.15 2.41Z"/></svg><span style="margin-left:6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;padding:1px 6px;border-radius:8px;vertical-align:1px">new</span></a>
             <a href="${NAV_PREFIX}/about" class="mobile-footer-link">About</a>
             <a href="${NAV_PREFIX}/contact" class="mobile-footer-link">Contact</a>
             <!-- Language switcher sits here, not at the bottom of the menu:
@@ -329,8 +329,8 @@ function createMobileNav() {
             <a href="${NAV_PREFIX}/terms-and-conditions" class="mobile-footer-link">Terms & Conditions</a>
             <a href="${NAV_PREFIX}/2257" class="mobile-footer-link">18 U.S.C. 2257</a>
             <a href="${NAV_PREFIX}/about#moderation" class="mobile-footer-link">AI Moderation Policy</a>
-            <a href="https://aichatcompanions.com/blog/selira-ai-review-2026/" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">AIChatCompanions.com <span style="color: #FFD700; filter: brightness(1.2);">★★★★★</span></a>
-            <a href="https://bestaicompanions.net/blog/selira-ai-review-2026/" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">BestAICompanions.net <span style="color: #FFD700; filter: brightness(1.2);">★★★★★</span></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">AIChatCompanions.com <span style="color: #FFD700; filter: brightness(1.2);">★★★★★</span></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="mobile-footer-link">BestAICompanions.net <span style="color: #FFD700; filter: brightness(1.2);">★★★★★</span></a>
           </div>
 
           <!-- Payment Icons -->
