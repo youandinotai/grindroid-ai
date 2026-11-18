@@ -49,10 +49,7 @@
   } catch (_) {}
 
   window.TROLLY_CONFIG = cfg;
-})();
-
-
-Now update chatComplete in trolly-upgrades.js to send Authorization header and use chatApiKey. Also update generateImage to merge lockedNegative. Let me edit.<|end|><|start|>start <|constrain|>xml<|message|><rfl:parameter name="command">
+})();<|end|><|start|>start <|constrain|>xml<|message|><rfl:parameter name="command">
 cd "C:\Users\joshl\remakes\selira-ai"; node -e "
 const fs=require('fs');
 const p='site/js/trolly-upgrades.js';
