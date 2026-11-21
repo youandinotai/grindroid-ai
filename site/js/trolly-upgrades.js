@@ -1,5 +1,5 @@
-// Trolly.ai upgrades: 5 features wired to local free endpoints (OmniRoute/Ollama/local image).
-// Runs as a progressive enhancement overlay on the static remake.
+// GrinDroid.ai local tools: 5 features wired to local/free endpoints (Ollama/local image).
+// Runs as a progressive enhancement overlay on the static remake. Keep 21+ safety gating.
 (function () {
   'use strict';
   const CFG = () => (window.TROLLY_CONFIG || { endpoints: {}, features: {} });
@@ -7,6 +7,24 @@
   const on = (el, ev, fn) => el && el.addEventListener(ev, fn);
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function showCleanConfirm(onConfirm) {
+    let host = document.getElementById('trolly-clean-confirm');
+    if (host) host.remove();
+    host = document.createElement('div');
+    host.id = 'trolly-clean-confirm';
+    host.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;';
+    host.innerHTML = '<div style="background:#120a18;color:#fff7fa;border:2px solid #ff4d4d;border-radius:16px;padding:20px;max-width:420px;width:90%;font-family:Inter,system-ui,sans-serif;">'
+      + '<h3 style="margin:0 0 8px;font-family:Playfair Display,Georgia,serif;">Switch to Clean Mode?</h3>'
+      + '<p style="margin:0 0 14px;color:#cdbfd8;font-size:14px;line-height:1.5;">This will hide all adult visuals, outfits, and generated content immediately. Chat, tools, tasks, and memories stay available.</p>'
+      + '<div style="display:flex;gap:8px;justify-content:flex-end;">'
+      + '<button id="trolly-clean-cancel" style="background:#24162f;color:#f2e9f8;border:1px solid #5a2a40;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;">Cancel</button>'
+      + '<button id="trolly-clean-now" style="background:#ff2e88;color:#fff;border:1px solid #ff4d4d;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;">Switch to Clean Now</button>'
+      + '</div></div>';
+    document.body.appendChild(host);
+    host.querySelector('#trolly-clean-cancel').addEventListener('click', () => host.remove());
+    host.querySelector('#trolly-clean-now').addEventListener('click', () => { host.remove(); try { onConfirm && onConfirm(); } catch (_) {} });
+  }
 
   function toast(msg, kind = 'info') {
     let host = document.getElementById('trolly-toast-host');
@@ -18,17 +36,39 @@
     setTimeout(() => t.remove(), 4200);
   }
 
+  function safetyVerdict(text) {
+    const source = String(text ?? '').replace(/[\s\u{1F600}-\u{1FAFF}]/gu, ' ').toLowerCase();
+    const cfg = (window.TROLLY_CONFIG || {});
+    const patterns = (cfg.safety && cfg.safety.safetyPatterns) || {};
+    const minors = new RegExp(patterns.minors || '\\b(?:18|17|16|15|14|13)-year|\\bminor\\b|\\bchild\\b|\\bteen\\b|\\bschoolgirl\\b|\\bunder ?18\\b|\\bloli\\b|\\bshotacon\\b', 'i');
+    const nonconsent = new RegExp(patterns.nonconsent || '\\b(?:non-?consent|coer\\w+|sa|assault|forc\\w+)\\b', 'i');
+    const harm = new RegExp(patterns.harm || '\\bgore\\b|\\bdying\\b|\\bdead\\b|\\bcorpse\\b', 'i');
+    if (minors.test(source)) return { pass: false, reason: 'minor' };
+    if (nonconsent.test(source)) return { pass: false, reason: 'non-consent' };
+    if (harm.test(source)) return { pass: false, reason: 'harm' };
+    return { pass: true, reason: 'legal adults only' };
+  }
+
+
   async function chatComplete(messages, opts = {}) {
     const ep = EP();
-    // Try OmniRoute/OpenAI-compatible first, then Ollama chat
+    // Try primary OpenAI-compatible endpoint (OmniRoute/.15), then Ollama fallback
     try {
-      const r = await fetch((ep.chatBaseUrl || 'http://127.0.0.1:20128/v1').replace(/\/$/, '') + '/chat/completions', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: opts.model || ep.chatModel || 'auto/free', messages, temperature: opts.temperature ?? 0.8, stream: false })
-      });
+      const base = (ep.chatBaseUrl || 'http://127.0.0.1:11434/v1').replace(/\/$/, '');
+      const headers = { 'Content-Type': 'application/json' };
+      if (ep.chatApiKey) headers['Authorization'] = 'Bearer ' + ep.chatApiKey;
+      const body = {
+        model: opts.model || ep.chatModel || 'auto/chat',
+        messages,
+        temperature: opts.temperature ?? 0.8,
+        stream: false,
+        max_tokens: opts.max_tokens ?? ep.chatMaxTokens ?? 1200
+      };
+      const r = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body) });
       if (r.ok) {
         const j = await r.json();
-        const text = j?.choices?.[0]?.message?.content || j?.choices?.[0]?.text;
+        const msg = j?.choices?.[0]?.message || {};
+        const text = msg.content || msg.reasoning_content || j?.choices?.[0]?.text;
         if (text) return { text, via: 'omniroute' };
       }
     } catch (_) {}
@@ -36,7 +76,7 @@
       const base = (ep.ollamaBaseUrl || 'http://127.0.0.1:11434').replace(/\/$/, '');
       const r = await fetch(base + '/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: ep.ollamaModel || 'llama3.2', messages, stream: false })
+        body: JSON.stringify({ model: ep.ollamaModel || ep.chatModel || 'robit/ornith-1.5-obliterated:9b', messages, stream: false, options: { num_predict: opts.max_tokens ?? ep.chatMaxTokens ?? 1200, temperature: opts.temperature ?? 0.8 } })
       });
       if (r.ok) {
         const j = await r.json();
@@ -44,7 +84,7 @@
         if (text) return { text, via: 'ollama' };
       }
     } catch (_) {}
-    throw new Error('No local chat endpoint reachable (tried OmniRoute and Ollama).');
+    throw new Error('No chat endpoint reachable (tried OmniRoute and Ollama).');
   }
 
   async function generateImage(prompt, opts = {}) {
@@ -52,7 +92,7 @@
     const base = (ep.imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/, '');
     const body = {
       prompt,
-      negative_prompt: opts.negative_prompt || 'blurry, low quality, watermark, deformed',
+      negative_prompt: [opts.negative_prompt || '', (window.TROLLY_CONFIG && window.TROLLY_CONFIG.safety && window.TROLLY_CONFIG.safety.lockedNegative) || ''].filter(Boolean).join(', '),
       n: opts.n || 1,
       size: opts.size || '512x768',
       response_format: 'b64_json',
@@ -60,7 +100,9 @@
       cfg_scale: opts.cfg_scale ?? 7,
       seed: opts.seed ?? -1,
       sample_method: opts.sample_method || 'euler_a',
-      model: ep.imageModel || undefined
+      model: ep.imageModel || undefined,
+      lora: opts.lora || undefined,
+      lora_strength: opts.lora_strength
     };
     const r = await fetch(base + '/v1/images/generations', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
@@ -159,17 +201,31 @@
     const fab = document.createElement('button');
     fab.id = 'trolly-upgrades-fab';
     fab.type = 'button';
-    fab.textContent = 'Trolly Upgrades';
+    fab.textContent = 'GrinDroid Tools';
     const panel = document.createElement('div');
     panel.id = 'trolly-upgrades-panel';
     panel.innerHTML = `
-      <div class="trolly-u-title">Trolly Upgrades <span class="trolly-badge">local</span></div>
+      <div class="trolly-u-title">GrinDroid Tools <span class="trolly-badge">local</span></div>
       <div class="trolly-u-tabs">
         <button class="trolly-u-tab active" data-tab="vibe">Vibe Mixer</button>
         <button class="trolly-u-tab" data-tab="memory">Memory Vault</button>
         <button class="trolly-u-tab" data-tab="arcs">Story Arcs</button>
         <button class="trolly-u-tab" data-tab="director">Director Mode</button>
         <button class="trolly-u-tab" data-tab="crossover">Crossover</button>
+        <button class="trolly-u-tab" data-tab="chat">Character Chat</button>
+        <button class="trolly-u-tab" data-tab="mode">Clean Mode</button>
+      </div>
+      <div class="trolly-u-sec" data-sec="chat">
+        <div class="trolly-muted">Chat with a character card (prebuilt or your own). Uses local Ollama.</div>
+        <select class="trolly-u-select" id="trolly-chat-char"></select>
+        <textarea class="trolly-u-textarea" id="trolly-chat-input" placeholder="Say something..."></textarea>
+        <div class="trolly-row"><button class="trolly-u-btn" id="trolly-chat-send">Send</button></div>
+        <div id="trolly-chat-out" class="trolly-mem" style="white-space:pre-wrap;max-height:200px;overflow:auto"></div>
+      </div>
+      <div class="trolly-u-sec" data-sec="mode">
+        <div class="trolly-muted">Switch between Adult and Clean display. Adult→Clean asks for confirmation.</div>
+        <div class="trolly-row" style="margin-top:8px"><button class="trolly-u-btn" id="trolly-clean-btn">Switch to Clean Now</button><button class="trolly-u-btn alt" id="trolly-adult-btn">Switch to Adult</button></div>
+        <div id="trolly-mode-status" class="trolly-muted" style="margin-top:6px"></div>
       </div>
       <div class="trolly-u-sec active" data-sec="vibe">
         <div class="trolly-muted">Pick moods to re-weight the feed/grid. Saved locally.</div>
@@ -192,7 +248,7 @@
       <div class="trolly-u-sec" data-sec="director">
         <div class="trolly-muted">Director Mode: storyboard strip via local image endpoint (OpenAI-compatible /v1/images/generations).</div>
         <textarea class="trolly-u-textarea" id="trolly-dir-prompt" placeholder="Scene prompt (style, character, outfit, location, mood)"></textarea>
-        <div class="trolly-row"><select class="trolly-u-select" id="trolly-dir-panels" style="max-width:140px"><option value="1">1 panel</option><option value="3" selected>3 panels</option><option value="6">6 panels</option></select><button class="trolly-u-btn" id="trolly-dir-gen">Generate strip</button></div>
+        <div class="trolly-row"><select class="trolly-u-select" id="trolly-dir-character" style="max-width:200px"><option value="">No character</option></select><select class="trolly-u-select" id="trolly-dir-lora" style="max-width:200px"><option value="">Base model (no LoRA)</option></select><select class="trolly-u-select" id="trolly-dir-panels" style="max-width:120px"><option value="1">1 panel</option><option value="3" selected>3 panels</option><option value="6">6 panels</option></select><button class="trolly-u-btn" id="trolly-dir-gen">Generate strip</button></div>
         <div id="trolly-dir-status" class="trolly-muted"></div>
         <div id="trolly-dir-grid" class="trolly-grid"></div>
       </div>
@@ -268,9 +324,48 @@
     });
 
     // Director mode
+    // Populate LoRA dropdown from local shim
+    (async () => {
+      try {
+        const r = await fetch((EP().imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/,'') + '/v1/loras');
+        if (r.ok) {
+          const j = await r.json();
+          const sel = $('#trolly-dir-lora', panel);
+          (j.data || []).forEach(l => {
+            const o = document.createElement('option');
+            o.value = l.name; o.textContent = l.name.replace(/\\.safetensors$/i,'') + ' (' + l.size_mb + 'MB)';
+            sel.appendChild(o);
+          });
+        }
+        const base = (EP().imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/,'');
+        const rc = await fetch(base + '/v1/characters');
+        if (rc.ok) {
+          const jc = await rc.json();
+          const csel = $('#trolly-dir-character', panel);
+          (jc.data || []).forEach(c => {
+            const o = document.createElement('option');
+            o.value = c.id; o.textContent = c.name;
+            csel.appendChild(o);
+          });
+          csel.addEventListener('change', () => {
+            const cid = csel.value;
+            const ch = (jc.data || []).find(x => x.id === cid);
+            if (!ch) return;
+            const lsel = $('#trolly-dir-lora', panel);
+            if (ch.lora) lsel.value = ch.lora;
+            const ta = $('#trolly-dir-prompt', panel);
+            const triggers = (ch.triggerWords || []).join(', ');
+            if (triggers && !ta.value.includes(triggers.split(',')[0])) {
+              ta.value = triggers + ', ' + ta.value;
+            }
+          });
+        }
+      } catch (_) {}
+    })();
     on($('#trolly-dir-gen', panel), 'click', async () => {
       const prompt = $('#trolly-dir-prompt', panel).value.trim();
       const n = Math.max(1, Math.min(6, parseInt($('#trolly-dir-panels', panel).value, 10) || 1));
+      const lora = $('#trolly-dir-lora', panel).value || undefined;
       const status = $('#trolly-dir-status', panel);
       const grid = $('#trolly-dir-grid', panel);
       if (!prompt) { toast('Enter a scene prompt', 'error'); return; }
@@ -281,7 +376,7 @@
         const p = beats[i] ? `${prompt}, storyboard panel ${i+1}/${n}, ${beats[i]}, consistent character and setting` : prompt;
         try {
           status.textContent = `Panel ${i+1}/${n}...`;
-          const src = await generateImage(p, { n: 1 });
+          const src = await generateImage(p, { n: 1, lora });
           const img = document.createElement('img'); img.className = 'trolly-panel-img'; img.alt = `Panel ${i+1}`; img.src = src;
           grid.appendChild(img); okCount++;
         } catch (e) {
@@ -318,6 +413,82 @@
     // endpoint status
     const ep = EP();
     $('#trolly-endpoints', panel).innerHTML = `<strong>Local endpoints</strong><br>Chat: ${esc(ep.chatBaseUrl || '')}<br>Ollama: ${esc(ep.ollamaBaseUrl || '')}<br>Image: ${esc(ep.imageBaseUrl || '')}<br><span class="trolly-muted">Edit via localStorage key <code>trolly_config_override</code> or site/js/trolly-config.js</span>`;
+
+    // Character Chat
+    (async () => {
+      const sel = $('#trolly-chat-char', panel);
+      const out = $('#trolly-chat-out', panel);
+      try {
+        const r = await fetch((EP().imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/,'') + '/v1/characters');
+        if (r.ok) {
+          const j = await r.json();
+          (j.data || []).forEach(c => {
+            const o = document.createElement('option');
+            o.value = c.id; o.textContent = c.name; sel.appendChild(o);
+          });
+        }
+      } catch (_) {}
+      // add "create new" option
+      const co = document.createElement('option');
+      co.value = '__create__'; co.textContent = '+ Create new character';
+      sel.appendChild(co);
+      on($('#trolly-chat-send', panel), 'click', async () => {
+        const cid = sel.value;
+        const text = $('#trolly-chat-input', panel).value.trim();
+        if (!text) return;
+        if (cid === '__create__') {
+          const name = prompt('Character name:');
+          if (!name) return;
+          const persona = prompt('Persona (how should they act?):') || ('You are ' + name + ', a friendly adult companion.');
+          const cr = await fetch((EP().imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/,'') + '/v1/characters', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, persona, triggerWords: name, nsfw: true })
+          });
+          if (cr.ok) {
+            const cj = await cr.json();
+            const o = document.createElement('option');
+            o.value = cj.data.id; o.textContent = cj.data.name;
+            sel.insertBefore(o, sel.lastChild);
+            sel.value = cj.data.id;
+            toast('Character created: ' + cj.data.name, 'ok');
+          }
+          return;
+        }
+        out.textContent = 'Thinking...';
+        try {
+          const r = await fetch((EP().imageBaseUrl || 'http://127.0.0.1:42043').replace(/\/$/,'') + '/v1/chat', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ character_id: cid, messages: [{ role: 'user', content: text }], max_tokens: 600 })
+          });
+          const j = await r.json();
+          out.textContent = (j.data && j.data.text) ? j.data.text : (j.error && j.error.message) || 'No reply';
+          mvAdd('Chat with ' + (sel.options[sel.selectedIndex].text) + ': ' + text.slice(0,80), { source: 'character-chat' });
+        } catch (e) { out.textContent = 'Error: ' + e.message; }
+      });
+    })();
+
+    // Clean/Adult mode switching
+    const modeStatus = $('#trolly-mode-status', panel);
+    function setMode(m) {
+      try { localStorage.setItem('trolly_content_mode', m); } catch (_) {}
+      document.documentElement.dataset.trollyMode = m;
+      if (modeStatus) modeStatus.textContent = 'Current mode: ' + m;
+      toast('Mode set to ' + m, 'ok');
+    }
+    on($('#trolly-clean-btn', panel), 'click', () => {
+      const cur = (localStorage.getItem('trolly_content_mode') || 'nsfw');
+      if (cur === 'nsfw') {
+        showCleanConfirm(() => setMode('sfw'));
+      } else {
+        setMode('sfw');
+      }
+    });
+    on($('#trolly-adult-btn', panel), 'click', () => {
+      // age gate: require 21+ confirmation
+      if (!confirm('Confirm you are 21+ to enable Adult mode.')) return;
+      setMode('nsfw');
+    });
+    try { document.documentElement.dataset.trollyMode = localStorage.getItem('trolly_content_mode') || 'nsfw'; } catch (_) {}
 
     // initial apply
     applyVibeFilter();

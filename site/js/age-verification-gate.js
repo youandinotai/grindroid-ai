@@ -1,6 +1,6 @@
-// Trolly.ai 21+ age verification gate (local, no accounts/passwords).
-// Replaces legacy Selira gate. Stores a local confirmation flag after explicit 21+ attest.
-// NSFW UI stays blurred/blocked until verified.
+// GrinDroid.ai 21+ age verification gate (local, no accounts/passwords).
+// Stores a local confirmation flag after explicit 21+ attestation.
+// Adult (NSFW) UI stays blurred/blocked until verified (21+).
 
 (function () {
   'use strict';
@@ -95,14 +95,14 @@
     wrap.innerHTML = `
       <div class="trolly-age-modal" role="dialog" aria-modal="true" aria-label="Age verification">
         <h2><span class="accent">21+</span> Age Verification</h2>
-        <p><span class="warn">Adults only.</span> Trolly.ai includes explicit NSFW companion content intended for people who are 21 years of age or older.</p>
+        <p><span class="warn">Adults only.</span> GrinDroid.ai may include explicit adult (NSFW) companion content intended for people who are 21 years of age or older.</p>
         <p>By entering, you confirm you are at least 21, that viewing adult material is legal where you are, and that you want to proceed. No account or password is required for this local build.</p>
         <label class="trolly-age-check">
           <input type="checkbox" id="trolly-age-confirm" />
           <span>I confirm I am <strong>21 or older</strong> and I want to view adult content.</span>
         </label>
         <div class="trolly-age-actions">
-          <button class="trolly-age-btn" id="trolly-age-enter" disabled>Enter Trolly.ai</button>
+          <button class="trolly-age-btn" id="trolly-age-enter" disabled>Enter GrinDroid.ai</button>
           <button class="trolly-age-leave" id="trolly-age-leave" type="button">Leave</button>
         </div>
         <div class="trolly-age-note">Verification is stored locally on this device for this browser only.</div>

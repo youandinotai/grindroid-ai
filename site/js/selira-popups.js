@@ -1,5 +1,5 @@
 /**
- * Selira AI Popup System
+ * GrinDroid Popup System
  * Replaces standard browser alerts/confirms with styled popups
  */
 
@@ -20,7 +20,7 @@ function createPopupContainer() {
       <div class="popup-modal" id="popupModal">
         <div class="popup-content">
           <div class="popup-header">
-            <div class="popup-title" id="popupTitle">Selira AI</div>
+            <div class="popup-title" id="popupTitle">GrinDroid</div>
           </div>
           <div class="popup-body">
             <div class="popup-message" id="popupMessage"></div>
@@ -217,7 +217,7 @@ function attachPopupEvents() {
 }
 
 // Show popup
-function showPopup(message, title = 'Selira AI', type = 'alert', callback = null, options = {}) {
+function showPopup(message, title = 'GrinDroid', type = 'alert', callback = null, options = {}) {
   const overlay = document.getElementById('popupOverlay');
   const titleEl = document.getElementById('popupTitle');
   const messageEl = document.getElementById('popupMessage');
@@ -261,21 +261,21 @@ function overrideBrowserPopups() {
   
   // Override alert
   window.alert = function(message) {
-    showPopup(message, 'Selira AI', 'alert');
+    showPopup(message, 'GrinDroid', 'alert');
   };
   
   // Override confirm - returns a promise for async usage but still works synchronously
   window.confirm = function(message) {
     return new Promise((resolve) => {
-      showPopup(message, 'Selira AI', 'confirm', resolve);
+      showPopup(message, 'GrinDroid', 'confirm', resolve);
     });
   };
 }
 
 // Export functions for manual use
 window.SeliraPopups = {
-  alert: (message, title) => showPopup(message, title || 'Selira AI', 'alert'),
-  confirm: (message, title) => new Promise(resolve => showPopup(message, title || 'Selira AI', 'confirm', resolve)),
+  alert: (message, title) => showPopup(message, title || 'GrinDroid', 'alert'),
+  confirm: (message, title) => new Promise(resolve => showPopup(message, title || 'GrinDroid', 'confirm', resolve)),
   show: showPopup,
   close: closePopup
 };

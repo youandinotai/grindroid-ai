@@ -1,29 +1,23 @@
-# TROLLY.AI BRAND — the remake's final identity (applied in the swap phase)
+# GrinDroid.ai Brand - local remake identity
 
-Not "a clone of Selira" — the end state is **Trolly.ai**, unique and noticeably
-different, that happens to start from Selira's layout DNA. Many sites share
-layouts; nobody shares this look.
+**GrinDroid.ai** (GrinDroid) is the target identity for this local/private build. Keep 21+ age-gating for adult content and remove unrelated source branding or identity text.
 
-## Palette (dark mode ONLY — no light mode, deliberately)
+## Palette (dark mode first)
 
-- **Base**: deep near-black dark theme across every screen. No light variant.
-- **Pink** — primary brand color. CTAs, active states, primary buttons, hearts.
-- **Yellow** — accents, highlights, badges, hover sparks, secondary emphasis.
-- **Red** — tab outlines / card borders / focus rings. The "neon wire" look.
+- **Base**: deep near-black dark theme.
+- **Pink** - primary accent/CTA.
+- **Yellow** - highlights/badges.
+- **Red** - outlines/focus/card borders.
 
 ## Rules
 
-- Tabs, cards and interactive outlines get **red borders** (this is the
-  signature detail — outline of every tab is red).
-- Pink leads, yellow punctuates, red frames. Keep contrast AA-legible on dark.
-- Every PNG/image asset gets regenerated to fit this palette — zero original
-  artwork survives.
-- All copy rewritten in Trolly's voice. All links/forms pointed at Trolly.
+- Interactive elements/cards use clear red outlines where appropriate.
+- Pink leads, yellow punctuates, red frames (maintain readable contrast).
+- Replace original/source-specific branding and copy with GrinDroid-appropriate text.
+- Keep safety/21+ gate behavior intact for adult content.
 
-## Sequence (locked)
+## Content & assets
 
-1. Pixel-pass vs original first (the engine's score gates on likeness —
-   a design change before the pass can't be measured).
-2. Once green: apply Trolly palette, dark-only, regenerate every PNG,
-   swap all copy → re-score (layout must hold; colors will differ by design).
-3. Then ship the 5 Trolly-only upgrades (list in UPGRADES.md).
+- Use only pre-screened, non-illegal assets (21+ only, no minors, no blood/gore, no illegal content).
+- Prefer safe placeholders/watermarked cards when screening is uncertain.
+- Keep local-only operation and avoid exposing private credentials/config.

@@ -1,4 +1,4 @@
-/* Trolly.ai brand layer - dark mode only, pink/yellow/red accents.
+/* GrinDroid.ai brand layer - dark mode only, pink/yellow/red accents.
    Fonts stay on the original open-licensed (OFL) families so the layout
    and pixel gate hold; the brand shows through palette, outlines and art. */
 
@@ -14,7 +14,7 @@
   --trolly-name-5: #ffb347;
 }
 
-/* red outlines on interactive elements - the signature Trolly look */
+/* red outlines on interactive elements - the signature GrinDroid look */
 a, button, [role="button"], input, select, textarea, .tab, [class*="tab"] {
   outline-color: var(--trolly-red);
   border-color: color-mix(in srgb, var(--trolly-red) 55%, transparent);
@@ -23,7 +23,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   box-shadow: 0 0 0 2px rgba(255,77,77,.35);
 }
 
-/* Trolly name colors - vivid per-character accents */
+/* GrinDroid name colors - vivid per-character accents */
 .character-name, .companion-name, [class*="character-name"], [class*="companion-name"],
 .card .name, .profile-name, .chat-name, .story-name, h3.name, .character-title {
   font-weight: 700;
@@ -39,3 +39,4 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 /* accent badges/chips */
 .badge, .chip, .pill, .tag { border-color: var(--trolly-red); }
  accent, .highlight { color: var(--trolly-pink); }
+

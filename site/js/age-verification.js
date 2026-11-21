@@ -1,5 +1,5 @@
 /**
- * Selira AI Age Verification System
+ * GrinDroid Age Verification System
  * Shows 18+ popup on first visit to the website
  */
 
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Check if user needs age verification
 function checkAgeVerification() {
   // Check if user has already verified their age (stored permanently)
-  if (!localStorage.getItem('selira_age_verified')) {
+  if (!localStorage.getItem('trolly_age_verified_21_v1')) {
     showAgeVerificationPopup();
   }
 }
@@ -270,7 +270,7 @@ function createAgeVerificationHTML() {
     <div class="age-verification-modal">
       <div class="age-verification-content">
         <div class="age-verification-logo-section">
-          <img src="/images/selira-ai-logo-pink.png" alt="Selira AI" class="age-verification-logo-img" />
+          <img src="/images/selira-ai-logo-pink.png" alt="GrinDroid" class="age-verification-logo-img" />
         </div>
 
         <div class="age-verification-body">
@@ -681,7 +681,7 @@ function confirmAgeVerification() {
   // Store verification in localStorage (persistent across sessions).
   // Written BEFORE any navigation: all locales live on the same origin, so
   // the flag survives the hop and the gate does not reappear on arrival.
-  localStorage.setItem('selira_age_verified', 'true');
+  localStorage.setItem('trolly_age_verified_21_v1', 'true');
 
   const variant = localStorage.getItem(AB_LOCALE_KEY);
   // The automatic arm renders no picker, so the DOM cannot be the signal any
@@ -752,9 +752,9 @@ window.SeliraAgeVerification = {
   show: showAgeVerificationPopup,
   hide: hideAgeVerificationPopup,
   reset: () => {
-    localStorage.removeItem('selira_age_verified');
+    localStorage.removeItem('trolly_age_verified_21_v1');
   },
   isVerified: () => {
-    return localStorage.getItem('selira_age_verified') === 'true';
+    return localStorage.getItem('trolly_age_verified_21_v1') === 'true';
   }
 };

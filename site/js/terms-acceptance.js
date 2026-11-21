@@ -1,5 +1,5 @@
 /**
- * Selira AI Terms Acceptance Popup
+ * GrinDroid Terms Acceptance Popup
  * Shows a non-dismissable popup when terms are updated
  * Users must accept new terms to continue using the service
  */
@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Export for manual triggering if needed
-window.SeliraTerms = {
+window.SeliraTerms = window.GrinDroidTerms = {
   check: checkTermsAcceptance,
   show: showTermsAcceptancePopup,
   accept: acceptTerms,

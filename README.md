@@ -1,4 +1,4 @@
-# Remake of https://selira.ai/
+# Remake of https://grindroid.ai/
 
 Made with [Remake](https://github.com/rubenhassid1/remake). Private until it's yours.
 
@@ -13,3 +13,4 @@ Made with [Remake](https://github.com/rubenhassid1/remake). Private until it's y
 | `middleware.js` | The passcode gate. Remove the `REMAKE_PASSCODE` variable on Vercel to open the site. |
 
 Until the swap board says 100%, this is a copy of someone else's work. Keep it private.
+

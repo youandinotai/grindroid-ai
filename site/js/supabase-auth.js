@@ -1,5 +1,5 @@
 // ===== SUPABASE AUTHENTICATION SYSTEM FOR SELIRA AI =====
-// Modern login modal for Selira AI platform using Supabase
+// Modern login modal for GrinDroid platform using Supabase
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SITE-WIDE INCIDENT BANNER (duplicate of the injector in mobile-nav.js so pages
@@ -323,7 +323,7 @@ class SupabaseAuthModal {
 
   async init() {
     try {
-      console.log('🔄 Initializing Supabase auth for Selira AI...');
+      console.log('🔄 Initializing Supabase auth for GrinDroid...');
 
       // Wait for Supabase SDK to load
       if (typeof supabase === 'undefined') {
@@ -413,7 +413,7 @@ class SupabaseAuthModal {
       // Check if user is already authenticated
       await this.checkAuth();
 
-      console.log('✅ Supabase initialized successfully for Selira AI');
+      console.log('✅ Supabase initialized successfully for GrinDroid');
     } catch (error) {
       console.error('❌ Supabase initialization failed:', error);
     }
@@ -485,7 +485,7 @@ class SupabaseAuthModal {
               // Track registration event for Facebook Pixel (new verified user)
               localStorage.setItem('just_registered', 'true');
               localStorage.setItem('selira_show_milestone_on_chat', '1');
-              // Mark as brand-new signup so the "Welcome to Selira AI" 4-credit
+              // Mark as brand-new signup so the "Welcome to GrinDroid" 4-credit
               // popup fires (instead of the daily 1-credit variant). Cleared once
               // the welcome popup is dismissed or its credits are claimed.
               localStorage.setItem('selira_new_signup', '1');
@@ -839,7 +839,7 @@ class SupabaseAuthModal {
     modal.dataset.mode = mode === 'signup' ? 'signup' : 'login';
 
     const isSignup = mode === 'signup';
-    const title = isSignup ? 'Join Selira AI' : 'Welcome Back';
+    const title = isSignup ? 'Join GrinDroid' : 'Welcome Back';
     const subtitle = isSignup
       ? 'Sign up free and get 4 image credits on the house ✨'
       : 'Connect with your AI companions';
@@ -1104,7 +1104,7 @@ class SupabaseAuthModal {
         localStorage.setItem('just_registered', 'true');
         // Trigger milestone celebration on first chat landing for new users
         localStorage.setItem('selira_show_milestone_on_chat', '1');
-        // Mark as brand-new signup so the "Welcome to Selira AI" 4-credit
+        // Mark as brand-new signup so the "Welcome to GrinDroid" 4-credit
         // popup fires (instead of the daily 1-credit variant). Cleared once
         // the welcome popup is dismissed or its credits are claimed.
         localStorage.setItem('selira_new_signup', '1');
@@ -2677,7 +2677,7 @@ window.openSignupModal = function() {
     // underneath is invisible. Wait until `selira_age_verified` is set (the gate
     // writes it on confirm), then open. Returning visitors already have it → open
     // right away. Poll instead of coupling to the gate's internals.
-    var ageOk = function () { try { return localStorage.getItem('selira_age_verified') === 'true'; } catch (_) { return true; } };
+    var ageOk = function () { try { return localStorage.getItem('trolly_age_verified_21_v1') === 'true'; } catch (_) { return true; } };
     var schedule = function () {
       if (ageOk()) { setTimeout(open, 300); return; }
       var tries = 0;
@@ -2833,7 +2833,7 @@ window.openMagicLinkModal = function(event) {
 
     var titleHTML, subtitleHTML, bodyHTML, claimBtnLabel;
     if (isFirstTime) {
-      titleHTML = 'Welcome to Selira AI';
+      titleHTML = 'Welcome to GrinDroid';
       subtitleHTML = 'Here\'s a little gift to get you started';
       bodyHTML =
         '<div style="display:flex;gap:10px;margin-bottom:16px;">' +
@@ -3135,3 +3135,4 @@ window.openMagicLinkModal = function(event) {
     invalidate: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} },
   };
 })();
+
