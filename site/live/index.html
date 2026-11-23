@@ -216,6 +216,10 @@
     <button data-val="longer">Longer</button>
   </div>
 
+  <h3>SOW Lorebooks</h3>
+  <p class="note" style="margin-top:0">Lorebook context loaded from local SOW data.</p>
+  <div id="sowLore" class="note" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:140px;overflow:auto">Loading…</div>
+
   <h3>Photo scenario</h3>
   <p class="note" style="margin-top:0">The setting every photo she sends is made in.</p>
   <div class="field"><input id="photoScenario" placeholder="e.g. sunlit bedroom, silk sheets, morning light"></div>
@@ -538,7 +542,12 @@
   });
   $('nsfwToggle').addEventListener('change',function(){ S.nsfw=this.checked; save(); paintHeader(); });
   $('photoScenario').addEventListener('input',function(){ S.photoScenario=this.value; save(); });
-  $('btnSettings').addEventListener('click',openDrawer);
+  async function loadSowLore(){
+    try{ const r=await fetch((location.port==='4317'?'http://127.0.0.1:42043':'')+'/v1/sow/lorebooks'); const j=await r.json(); const items=j.data||[];
+      $('sowLore').innerHTML = items.length ? items.map(x=>'<div>• <b>'+esc(x.name)+'</b> <span style="color:#8b7697">('+x.entries+' entries)</span></div>').join('') : 'No lorebooks found.';
+    }catch(e){ $('sowLore').textContent='SOW lorebooks unavailable.'; }
+  }
+  $('btnSettings').addEventListener('click',()=>{openDrawer(); loadSowLore();});
   $('drawerClose').addEventListener('click',closeDrawer);
   $('scrim').addEventListener('click',closeDrawer);
   $('sendBtn').addEventListener('click',send);
