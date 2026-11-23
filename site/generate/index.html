@@ -73,6 +73,9 @@
         <a class="btn ghost" id="chatBtn" href="/live/?char=mia-reyes-24&name=Mia%20Reyes&age=24&nsfw=true&avatar=%2Fimages%2Favatars%2Fmia-reyes-24.png">Open chat</a>
       </div>
       <div class="status" id="status">Ready. Local generation via /v1/images/generations.</div>
+
+      <label style="margin-top:18px">SOW Lorebooks (loaded)</label>
+      <div id="sowList" class="note" style="font-size:12px;line-height:1.6;color:var(--muted);background:#120a18;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:160px;overflow:auto">Loading SOW lorebooks…</div>
     </div>
 
     <div class="card">
@@ -165,7 +168,16 @@ async function generate(){
 }
 $('genBtn').addEventListener('click', generate);
 $('useAvBtn').addEventListener('click', ()=>{ if(state.lastUrl) $('charAv').src = state.lastUrl; });
+async function loadSow(){
+  try {
+    const r = await fetch(API_BASE + '/v1/sow/lorebooks');
+    const j = await r.json();
+    const items = j.data || [];
+    $('sowList').innerHTML = items.length ? items.map(x=>`<div>• <b>${esc(x.name)}</b> <span style="color:#8b7697">(${x.entries} entries)</span></div>`).join('') : 'No SOW lorebooks found.';
+  } catch(e){ $('sowList').textContent = 'SOW lorebooks unavailable: ' + (e.message||e); }
+}
 loadChars();
+loadSow();
 </script>
 </body>
 </html>
