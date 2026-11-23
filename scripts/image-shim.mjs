@@ -173,9 +173,29 @@ const server = http.createServer(async (req, res) => {
       const dir = path.join(SOW_ROOT,'lorebooks_gateway');
       return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>{
         let j={}; try{ j=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')); }catch(_){ }
-        return { id:f.replace(/\.json$/,''), file:f, name:j.name||j.title||f.replace(/\.json$/,''), entries:Array.isArray(j.entries)?j.entries.length:(j.entries?Object.keys(j.entries).length:0), source:'sow' };
+        return { id:f.replace(/\.json$/,''), file:f, name:j.name||j.title||f.replace(/\.json$/,''), entries:Array.isArray(j.entries)?j.entries.length:(j.entries?Object.keys(j.entries).length:0), source:'sow', raw:j };
       });
     } catch(e){ return []; }
+  }
+  function sowLoreContext(ch){
+    try {
+      if(!ch) return '';
+      const name = String(ch.name||'').toLowerCase();
+      const books = loadSowLorebooks();
+      let book = books.find(b => name && (String(b.name||'').toLowerCase().includes(name) || name.includes(String(b.name||'').toLowerCase())));
+      // fallback: if SOW card, include a compact world lorebook (first) and character note
+      if(!book && (ch.source==='sow' || String(ch.id||'').startsWith('sow_'))) book = books[0];
+      if(!book || !book.raw) return '';
+      const raw = book.raw;
+      const entries = Array.isArray(raw.entries) ? raw.entries : (raw.entries && typeof raw.entries==='object' ? Object.values(raw.entries) : []);
+      const bits = entries.slice(0,6).map(e=>{
+        const k = e.keys || e.key || e.name || e.comment || 'lore';
+        const c = e.content || e.text || e.value || '';
+        return `- ${Array.isArray(k)?k.join(', '):k}: ${String(c).slice(0,220)}`;
+      }).filter(Boolean);
+      const header = `\n\n[SOW Lorebook: ${book.name}]\nUse this world/character lore as grounding context. Keep it in-character and consensual adult.`;
+      return bits.length ? header + '\n' + bits.join('\n') : header;
+    } catch(e){ return ''; }
   }
   if (req.method === 'GET' && u.pathname === '/v1/sow/cards') return json(res, 200, { object:'list', data: loadSowCards() });
   if (req.method === 'GET' && u.pathname === '/v1/sow/lorebooks') return json(res, 200, { object:'list', data: loadSowLorebooks() });
@@ -184,8 +204,10 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === 'GET' && u.pathname === '/v1/characters') {
     try {
-      const cards = JSON.parse(fs.readFileSync(path.join('C:\\\\Users\\\\joshl\\\\remakes\\\\selira-ai\\\\site\\\\data\\\\character-cards.json'), 'utf8'));
-      return json(res, 200, { object: 'list', data: cards.cards || [] });
+      const cards = JSON.parse(fs.readFileSync(path.join('C:\\Users\\joshl\\remakes\\selira-ai\\site\\data\\character-cards.json'), 'utf8'));
+      const base = cards.cards || [];
+      try { const sow = loadSowCards(); const seen=new Set(base.map(c=>c.id)); for(const c of sow){ if(!seen.has(c.id)) base.push(c); } } catch(_){}
+      return json(res, 200, { object: 'list', data: base });
     } catch (e) { return json(res, 500, { error: { message: String(e) } }); }
   }
   if (req.method === 'POST' && u.pathname === '/v1/characters') {
@@ -237,6 +259,7 @@ const server = http.createServer(async (req, res) => {
     const wantName = norm(body.name || body.slug || '');
     let ch = wantId ? list.find(c => c.id === wantId) : null;
     if (!ch && wantName) ch = list.find(c => norm(c.name) === wantName || wantName.startsWith(norm(c.name)) || norm(c.name).startsWith(wantName));
+    if (!ch) { try { const sow=loadSowCards(); ch = wantId ? sow.find(c=>c.id===wantId) : null; if(!ch && wantName) ch=sow.find(c=>norm(c.name)===wantName||wantName.startsWith(norm(c.name))); } catch(_){} }
     let persona = null;
     if (ch && ch.personaFile) {
       try { persona = fs.readFileSync(PERSONA_DIR + '/' + ch.personaFile, 'utf8').trim(); } catch (_) {}
@@ -247,6 +270,8 @@ const server = http.createServer(async (req, res) => {
       const age = (ch && ch.age) || body.age || '24';
       persona = 'You are ' + nm + ', a ' + age + '-year-old adult woman and the user\'s AI companion. You are fully consenting and 21+. Stay fully in character at all times; never mention being an AI or a model. Use *asterisks* for actions.';
     }
+    const sowCtx = sowLoreContext(ch);
+    if (sowCtx) persona += sowCtx;
     const session = {
       session_id: 'sess_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
       created: Math.floor(Date.now() / 1000),
@@ -285,16 +310,21 @@ const server = http.createServer(async (req, res) => {
     let systemPrompt = body.system || 'You are a helpful adult companion.';
     if (body.character_id) {
       try {
-        const cards = JSON.parse(fs.readFileSync(path.join('C:\\\\Users\\\\joshl\\\\remakes\\\\selira-ai\\\\site\\\\data\\\\character-cards.json'), 'utf8'));
-        const ch = (cards.cards || []).find(c => c.id === body.character_id);
+        const cards = JSON.parse(fs.readFileSync(path.join('C:\\Users\\joshl\\remakes\\selira-ai\\site\\data\\character-cards.json'), 'utf8'));
+        let ch = (cards.cards || []).find(c => c.id === body.character_id);
+        if (!ch) { try { ch = loadSowCards().find(c => c.id === body.character_id); } catch(_){} }
         if (ch) {
           if (ch.personaFile) {
-            const personaPath = path.join('C:\\\\Users\\\\joshl\\\\remakes\\\\selira-ai\\\\site\\\\data\\\\personas', ch.personaFile);
+            const personaPath = path.join('C:\\Users\\joshl\\remakes\\selira-ai\\site\\data\\personas', ch.personaFile);
             try { systemPrompt = fs.readFileSync(personaPath, 'utf8').trim(); } catch (_) { if (ch.persona) systemPrompt = ch.persona; }
           } else if (ch.persona) {
             systemPrompt = ch.persona;
+          } else if (ch.source === 'sow') {
+            systemPrompt = `You are ${ch.name}, an adult character from SOW lore. Stay in character, immersive, consensual, and never mention being an AI model.`;
           }
           if (ch.triggerWords && ch.triggerWords.length) systemPrompt += ' Trigger words: ' + ch.triggerWords.join(', ') + '.';
+          const sowCtx = sowLoreContext(ch);
+          if (sowCtx) systemPrompt += sowCtx;
         }
       } catch (_) {}
     }
