@@ -1,27 +1,171 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Generate - Trolly.ai</title>
-<link rel="stylesheet" href="/css/selira-v2.css"><link rel="stylesheet" href="/css/trolly.css">
+<title>Generate · GrinDroid</title>
 <style>
-  body{margin:0;background:#0b0710;color:#fff7fa;font-family:Inter,system-ui,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:32px 20px}
-  .card{background:#120a18;border:1px solid #3a2030;border-radius:16px;padding:24px;margin-top:18px}
-  a{color:#ff2e88} .btn{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#ff2e88,#ff4d4d);color:#fff;text-decoration:none;border:1px solid #ff4d4d;font-weight:700}
-  h1{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px} .muted{color:#cdbfd8}
-  .pill{display:inline-block;border:1px solid #ffd166;color:#ffd166;border-radius:999px;padding:4px 10px;font-size:12px;margin-bottom:10px}
+  :root{--bg:#0b0710;--bg2:#160f1c;--panel:#1c1223;--line:#3a2030;--accent:#ff2e88;--accent2:#ff5aa2;--text:#fff7fa;--muted:#b9a7c6}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(255,46,136,.16),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+  a{color:var(--accent2)} .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 40px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .back{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;font-size:20px}
+  h1{font-family:"Playfair Display",Georgia,serif;margin:0;font-size:34px} .sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+  .grid{display:grid;grid-template-columns:420px 1fr;gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:rgba(28,18,35,.92);border:1px solid var(--line);border-radius:20px;padding:18px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+  select,input,textarea{width:100%;background:#120a18;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
+  select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--accent),#ff4d6d);color:#fff;text-decoration:none}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:#24162f;border:1px solid var(--line);color:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .preview{min-height:520px;display:flex;align-items:center;justify-content:center;background:#120a18;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+  .preview img{width:100%;height:100%;object-fit:contain;display:block}
+  .ph{color:var(--muted);text-align:center;padding:24px;font-size:14px;line-height:1.6}
+  .status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+  .status.err{color:#ff8a8a} .status.ok{color:#7dffb2}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(255,46,136,.5);background:rgba(255,46,136,.14);color:#ffd0e4}
+  .char-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+  .char-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:#24162f}
+  .char-head .name{font-weight:800;font-size:16px}.char-head .meta{font-size:12px;color:var(--muted)}
 </style>
-</head><body>
-  <div class="wrap">
-    <div class="pill">Trolly.ai · Local</div>
-    <h1>Generate</h1>
-    <p class="muted">This section is part of the Trolly.ai local experience. It stays on this device/site — no external redirects.</p>
-    <div class="card">
-      <p><strong>Status:</strong> Local placeholder for <code>/generate</code>.</p>
-      <p class="muted">Core chat, explore, and the Trolly Upgrades panel (Vibe Mixer, Memory Vault, Story Arcs, Director Mode, Crossover) are available from the main experience.</p>
-      <a class="btn" href="/">Back to Explore</a> <a class="btn" href="/chat" style="margin-left:8px;background:#24162f">Open Chat</a>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/">←</a>
+    <div>
+      <h1>Generate</h1>
+      <p class="sub">Local image generation on your AMD RX 6800 · ComfyUI DirectML</p>
     </div>
   </div>
-  <script src="/js/trolly-config.js"></script>
-  <script src="/js/trolly-upgrades.js"></script>
-</body></html>
+
+  <div class="grid">
+    <div class="card">
+      <div class="char-head">
+        <img id="charAv" src="/images/avatars/mia-reyes-24.png?v=2" alt="">
+        <div><div class="name" id="charName">Mia Reyes</div><div class="meta" id="charMeta">Age 24 · NSFW · local</div></div>
+      </div>
+      <label for="charSel">Character</label>
+      <select id="charSel"></select>
+
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt">score_9, score_8_up, photorealistic, portrait photo of a beautiful 24 year old woman, long dark hair, soft smile, bedroom, natural lighting, looking at viewer, elegant, tasteful</textarea>
+
+      <label for="neg">Negative prompt</label>
+      <textarea id="neg" style="min-height:72px">cartoon, anime, deformed, bad hands, extra fingers, child, minor, underage, text, watermark</textarea>
+
+      <div class="row">
+        <div><label for="size">Size</label><select id="size"><option value="512x768">512x768 Portrait</option><option value="512x512" selected>512x512 Square</option><option value="768x512">768x512 Landscape</option></select></div>
+        <div><label for="steps">Steps</label><input id="steps" type="number" min="4" max="30" value="14"></div>
+      </div>
+      <div class="row">
+        <div><label for="cfg">CFG</label><input id="cfg" type="number" min="1" max="12" step="0.5" value="5.5"></div>
+        <div><label for="seed">Seed (-1 random)</label><input id="seed" type="number" value="-1"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="genBtn">Generate image</button>
+        <a class="btn ghost" id="chatBtn" href="/live/?char=mia-reyes-24&name=Mia%20Reyes&age=24&nsfw=true&avatar=%2Fimages%2Favatars%2Fmia-reyes-24.png">Open chat</a>
+      </div>
+      <div class="status" id="status">Ready. Local generation via /v1/images/generations.</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-weight:800">Result</div>
+        <span class="pill" id="resPill">idle</span>
+      </div>
+      <div class="preview" id="preview"><div class="ph">Your generated image will appear here.<br><span style="color:#8b7697">Mia Reyes (24, NSFW) is preselected.</span></div></div>
+      <div class="actions" style="margin-top:12px">
+        <a class="btn ghost" id="dlBtn" href="#" download="grindroid-gen.png" style="display:none">Download</a>
+        <button class="btn ghost" id="useAvBtn" style="display:none">Use as avatar preview</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const API_BASE = (location.port === '4317' || location.port === '4320') ? 'http://127.0.0.1:42043' : '';
+const state = { chars: [], selected: null, lastUrl: null };
+function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function setStatus(msg, cls){ const el=$('status'); el.textContent=msg; el.className='status'+(cls?' '+cls:''); }
+function pickChar(id){
+  const c = state.chars.find(x=>x.id===id) || state.chars[0];
+  state.selected = c;
+  if(!c) return;
+  $('charAv').src = c.avatar || '/images/avatars/mia-reyes-24.png?v=2';
+  $('charName').textContent = c.name || c.id;
+  $('charMeta').textContent = `Age ${c.age||'21+'} · ${c.nsfw?'NSFW':'SFW'} · local`;
+  const p = new URLSearchParams({char:c.id, name:c.name||'', age:String(c.age||''), nsfw:String(!!c.nsfw), avatar:c.avatar||'', scene:c.description||''});
+  $('chatBtn').href = '/live/?' + p.toString();
+  // nudge prompt toward character
+  const base = $('prompt').value;
+  if(c.name && !base.toLowerCase().includes(c.name.toLowerCase().split(' ')[0])){
+    $('prompt').value = base.replace('beautiful 24 year old woman', `beautiful ${c.age||24} year old woman (${c.name})`);
+  }
+}
+async function loadChars(){
+  try {
+    const r = await fetch(API_BASE + '/v1/characters');
+    const j = await r.json();
+    state.chars = (j.data||j.cards||j||[]).filter(Boolean);
+    if(!state.chars.length) throw new Error('no chars');
+  } catch(e) {
+    // fallback to local file
+    try { const r = await fetch('/data/character-cards.json'); const j=await r.json(); state.chars = j.cards||[]; } catch(_) { state.chars=[]; }
+  }
+  // ensure Mia is present
+  if(!state.chars.find(c=>c.id==='char_mia_reyes_24')){
+    state.chars.unshift({id:'char_mia_reyes_24',name:'Mia Reyes',age:24,nsfw:true,avatar:'/images/avatars/mia-reyes-24.png?v=2',description:'24-year-old playful, confident muse'});
+  }
+  const sel=$('charSel');
+  sel.innerHTML = state.chars.map(c=>`<option value="${esc(c.id)}">${esc(c.name||c.id)}${c.age?` (${c.age})`:''}${c.nsfw?' · NSFW':' · SFW'}</option>`).join('');
+  sel.value = 'char_mia_reyes_24';
+  pickChar('char_mia_reyes_24');
+  sel.addEventListener('change', e=>pickChar(e.target.value));
+}
+async function generate(){
+  const btn=$('genBtn'); btn.disabled=true; $('resPill').textContent='generating'; setStatus('Generating on local ComfyUI DirectML… this can take 1-3 minutes.');
+  $('preview').innerHTML='<div class="ph">Generating…<br><span style="color:#8b7697">Local AMD RX 6800 / ComfyUI</span></div>';
+  try {
+    const body = {
+      prompt: $('prompt').value,
+      negative_prompt: $('neg').value,
+      size: $('size').value,
+      steps: Math.max(4, Math.min(30, parseInt($('steps').value||'14',10))),
+      cfg_scale: parseFloat($('cfg').value||'5.5'),
+      response_format: 'b64_json'
+    };
+    const seed = parseInt($('seed').value||'-1',10);
+    if(seed >= 0) body.seed = seed;
+    if(state.selected && state.selected.lora) body.lora = state.selected.lora;
+    const r = await fetch(API_BASE + '/v1/images/generations', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const txt = await r.text();
+    let j; try { j=JSON.parse(txt); } catch(_){ throw new Error(txt.slice(0,200)); }
+    if(!r.ok) throw new Error((j.error && (j.error.message||j.error)) || ('HTTP '+r.status));
+    const b64 = j.data && j.data[0] && j.data[0].b64_json;
+    const url = b64 ? ('data:image/png;base64,'+b64) : (j.data && j.data[0] && j.data[0].url);
+    if(!url) throw new Error('No image returned');
+    state.lastUrl = url;
+    $('preview').innerHTML = `<img src="${url}" alt="Generated image">`;
+    $('dlBtn').href = url; $('dlBtn').style.display='inline-flex';
+    $('useAvBtn').style.display='inline-flex';
+    $('resPill').textContent='ready'; setStatus('Generated locally. You can download it or open chat.', 'ok');
+  } catch(e) {
+    console.error(e);
+    $('resPill').textContent='error';
+    $('preview').innerHTML = `<div class="ph" style="color:#ff9a9a">Generation failed.<br><small style="color:#cdbfd8">${esc(e.message||e)}</small><br><br><span style="color:#8b7697">Check ComfyUI (:8188) and shim (:42043).</span></div>`;
+    setStatus('Generation failed: ' + (e.message||e), 'err');
+  } finally { btn.disabled=false; }
+}
+$('genBtn').addEventListener('click', generate);
+$('useAvBtn').addEventListener('click', ()=>{ if(state.lastUrl) $('charAv').src = state.lastUrl; });
+loadChars();
+</script>
+</body>
+</html>

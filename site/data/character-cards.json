@@ -1,6 +1,21 @@
 {
   "cards": [
     {
+      "id": "char_mia_reyes_24",
+      "name": "Mia Reyes",
+      "age": 24,
+      "type": "nsfw",
+      "lora": "NsfwPovAllInOneLoraSdxl-000009MINI.safetensors",
+      "triggerWords": [
+        "mia reyes",
+        "mia"
+      ],
+      "nsfw": true,
+      "personaFile": "char_mia_reyes_24.txt",
+      "avatar": "/images/avatars/mia-reyes-24.png?v=2",
+      "description": "24-year-old playful, confident muse who knows exactly what she wants."
+    },
+    {
       "id": "char_ava_flores",
       "name": "Ava Flores",
       "type": "character",
@@ -377,15 +392,16 @@
     {
       "id": "char_fatima_perez",
       "name": "Fatima Perez",
-      "type": "character",
+      "type": "nsfw",
       "lora": "NsfwPovAllInOneLoraSdxl-000009MINI.safetensors",
       "triggerWords": [
         "fatima perez",
         "blowjob",
         "doggy style"
       ],
-      "avatar": "/images/avatars/fatima-perez.png",
-      "nsfw": true
+      "avatar": "/images/avatars/char_fatima_perez.webp",
+      "nsfw": true,
+      "personaFile": "char_fatima_perez.txt"
     },
     {
       "id": "char_test_character_1795216757106",
@@ -399,6 +415,90 @@
       "nsfw": true,
       "persona": "You are Test Character, a friendly adult.",
       "createdAt": "2026-11-20T23:19:17.106Z"
+    },
+    {
+      "id": "char_luna_night",
+      "name": "Luna Night",
+      "type": "nsfw",
+      "lora": "NsfwPovAllInOneLoraSdxl-000009MINI.safetensors",
+      "triggerWords": [
+        "luna night"
+      ],
+      "nsfw": true,
+      "personaFile": "char_luna_night.txt",
+      "avatar": "/images/avatars/char_luna_night.webp"
+    },
+    {
+      "id": "char_scarlet_rose",
+      "name": "Scarlet Rose",
+      "type": "nsfw",
+      "lora": "NsfwPovAllInOneLoraSdxl-000009MINI.safetensors",
+      "triggerWords": [
+        "scarlet rose"
+      ],
+      "nsfw": true,
+      "personaFile": "char_scarlet_rose.txt",
+      "avatar": "/images/avatars/char_scarlet_rose.webp"
+    },
+    {
+      "id": "char_jade_moon",
+      "name": "Jade Moon",
+      "type": "nsfw",
+      "lora": "NsfwPovAllInOneLoraSdxl-000009MINI.safetensors",
+      "triggerWords": [
+        "jade moon"
+      ],
+      "nsfw": true,
+      "personaFile": "char_jade_moon.txt",
+      "avatar": "/images/avatars/char_jade_moon.webp"
+    },
+    {
+      "id": "char_emma_grace",
+      "name": "Emma Grace",
+      "type": "sfw",
+      "lora": null,
+      "triggerWords": [
+        "emma grace"
+      ],
+      "nsfw": false,
+      "personaFile": "char_emma_grace.txt",
+      "avatar": "/images/avatars/char_emma_grace.webp"
+    },
+    {
+      "id": "char_sophia_chen",
+      "name": "Sophia Chen",
+      "type": "sfw",
+      "lora": null,
+      "triggerWords": [
+        "sophia chen"
+      ],
+      "nsfw": false,
+      "personaFile": "char_sophia_chen.txt",
+      "avatar": "/images/avatars/char_sophia_chen.webp"
+    },
+    {
+      "id": "char_maya_johnson",
+      "name": "maya johnson",
+      "type": "sfw",
+      "lora": null,
+      "triggerWords": [
+        "maya johnson"
+      ],
+      "nsfw": false,
+      "personaFile": "char_maya_johnson.txt",
+      "avatar": "/images/avatars/char_maya_johnson.webp"
+    },
+    {
+      "id": "char_lily_park",
+      "name": "Lily Park",
+      "type": "sfw",
+      "lora": null,
+      "triggerWords": [
+        "lily park"
+      ],
+      "nsfw": false,
+      "personaFile": "char_lily_park.txt",
+      "avatar": "/images/avatars/char_lily_park.webp"
     }
   ]
 }

@@ -157,6 +157,28 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && u.pathname === '/v1/images/generations') {
     return handleGenerate(req, res);
   }
+  const SOW_ROOT = 'D:/sow/sow-data';
+  function loadSowCards(){
+    try {
+      const reg = JSON.parse(fs.readFileSync(path.join(SOW_ROOT,'soul_registry.json'),'utf8'));
+      const chars = reg.characters || [];
+      return chars.map(c => {
+        const file = String(c.download_url||'').split('/').pop();
+        return { id:'sow_'+String(c.name||file||'card').toLowerCase().replace(/[^a-z0-9]+/g,'_'), name:c.name, author:c.author, type:'sow-card', nsfw:true, avatar:'/images/sow/'+file, image:'/images/sow/'+file, download_url:c.download_url, source:'sow' };
+      });
+    } catch(e){ return []; }
+  }
+  function loadSowLorebooks(){
+    try {
+      const dir = path.join(SOW_ROOT,'lorebooks_gateway');
+      return fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>{
+        let j={}; try{ j=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')); }catch(_){ }
+        return { id:f.replace(/\.json$/,''), file:f, name:j.name||j.title||f.replace(/\.json$/,''), entries:Array.isArray(j.entries)?j.entries.length:(j.entries?Object.keys(j.entries).length:0), source:'sow' };
+      });
+    } catch(e){ return []; }
+  }
+  if (req.method === 'GET' && u.pathname === '/v1/sow/cards') return json(res, 200, { object:'list', data: loadSowCards() });
+  if (req.method === 'GET' && u.pathname === '/v1/sow/lorebooks') return json(res, 200, { object:'list', data: loadSowLorebooks() });
   if (req.method === 'GET' && u.pathname === '/v1/loras') {
     return json(res, 200, { object: 'list', data: listLoras() });
   }
@@ -196,6 +218,64 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && u.pathname === '/v1/models') {
     return json(res, 200, { object: 'list', data: [{ id: CKPT, object: 'model', owned_by: 'local' }, ...listLoras().map(l => ({ id: l.name, object: 'lora', owned_by: 'local' }))] });
   }
+  if ((req.method === 'POST' || req.method === 'GET') && u.pathname === '/v1/session') {
+    let body = {};
+    if (req.method === 'POST') {
+      let raw = '';
+      for await (const c of req) raw += c;
+      try { body = JSON.parse(raw || '{}'); } catch { return json(res, 400, { error: { message: 'bad json' } }); }
+    } else {
+      body = { character_id: u.searchParams.get('id') || u.searchParams.get('slug') || '', name: u.searchParams.get('name') || '' };
+    }
+    const CARDS_PATH = 'C:/Users/joshl/remakes/selira-ai/site/data/character-cards.json';
+    const PERSONA_DIR = 'C:/Users/joshl/remakes/selira-ai/site/data/personas';
+    const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    let cards = { cards: [] };
+    try { cards = JSON.parse(fs.readFileSync(CARDS_PATH, 'utf8')); } catch (_) {}
+    const list = cards.cards || [];
+    const wantId = String(body.character_id || body.id || '').trim();
+    const wantName = norm(body.name || body.slug || '');
+    let ch = wantId ? list.find(c => c.id === wantId) : null;
+    if (!ch && wantName) ch = list.find(c => norm(c.name) === wantName || wantName.startsWith(norm(c.name)) || norm(c.name).startsWith(wantName));
+    let persona = null;
+    if (ch && ch.personaFile) {
+      try { persona = fs.readFileSync(PERSONA_DIR + '/' + ch.personaFile, 'utf8').trim(); } catch (_) {}
+    }
+    if (!persona && ch && ch.persona) persona = ch.persona;
+    if (!persona) {
+      const nm = (ch && ch.name) || body.name || 'Companion';
+      const age = (ch && ch.age) || body.age || '24';
+      persona = 'You are ' + nm + ', a ' + age + '-year-old adult woman and the user\'s AI companion. You are fully consenting and 21+. Stay fully in character at all times; never mention being an AI or a model. Use *asterisks* for actions.';
+    }
+    const session = {
+      session_id: 'sess_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
+      created: Math.floor(Date.now() / 1000),
+      expires_in: 3600,
+      model: 'jimscard/new-adult-writer:latest',
+      backend: { type: 'comfyui-directml', checkpoint: CKPT, device: 'AMD RX 6800' },
+      character: ch ? {
+        id: ch.id, name: ch.name, age: ch.age || null, avatar: ch.avatar || null,
+        nsfw: ch.nsfw !== false, type: ch.type || 'character', lora: ch.lora || null,
+        triggerWords: ch.triggerWords || [], scene: ch.scene || null, description: ch.description || null,
+      } : {
+        id: wantId || null, name: body.name || null, age: body.age || null,
+        avatar: body.avatar || null, nsfw: body.nsfw !== false, type: body.type || 'realistic',
+        lora: body.lora || null, triggerWords: [], scene: body.scene || null, description: body.desc || null,
+      },
+      persona,
+      capabilities: { chat: true, image: true, lora: true, video: false, voice: false },
+      endpoints: {
+        chat: '/v1/chat', images: '/v1/images/generations',
+        characters: '/v1/characters', models: '/v1/models', loras: '/v1/loras',
+      },
+      settings: {
+        personality: ['mild', 'medium', 'spicy'],
+        leads: ['follows', 'balanced', 'takes'],
+        length: ['brief', 'short', 'balanced', 'longer'],
+      },
+    };
+    return json(res, 200, { object: 'session', data: session });
+  }
   if (req.method === 'POST' && u.pathname === '/v1/chat') {
     let raw = '';
     for await (const c of req) raw += c;
@@ -207,8 +287,15 @@ const server = http.createServer(async (req, res) => {
       try {
         const cards = JSON.parse(fs.readFileSync(path.join('C:\\\\Users\\\\joshl\\\\remakes\\\\selira-ai\\\\site\\\\data\\\\character-cards.json'), 'utf8'));
         const ch = (cards.cards || []).find(c => c.id === body.character_id);
-        if (ch && ch.persona) systemPrompt = ch.persona;
-        if (ch && ch.triggerWords && ch.triggerWords.length) systemPrompt += ' Trigger words: ' + ch.triggerWords.join(', ') + '.';
+        if (ch) {
+          if (ch.personaFile) {
+            const personaPath = path.join('C:\\\\Users\\\\joshl\\\\remakes\\\\selira-ai\\\\site\\\\data\\\\personas', ch.personaFile);
+            try { systemPrompt = fs.readFileSync(personaPath, 'utf8').trim(); } catch (_) { if (ch.persona) systemPrompt = ch.persona; }
+          } else if (ch.persona) {
+            systemPrompt = ch.persona;
+          }
+          if (ch.triggerWords && ch.triggerWords.length) systemPrompt += ' Trigger words: ' + ch.triggerWords.join(', ') + '.';
+        }
       } catch (_) {}
     }
     const fullMessages = [{ role: 'system', content: systemPrompt }, ...messages];
@@ -216,7 +303,7 @@ const server = http.createServer(async (req, res) => {
       const r = await fetch('http://127.0.0.1:11434/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: body.model || 'robit/ornith-1.5-obliterated:9b', messages: fullMessages, stream: false, max_tokens: body.max_tokens || 1200, temperature: body.temperature || 0.8 }),
+        body: JSON.stringify({ model: body.model || 'jimscard/new-adult-writer:latest', messages: fullMessages, stream: false, max_tokens: body.max_tokens || 1200, temperature: body.temperature || 0.8 }),
       });
       if (!r.ok) return json(res, 502, { error: { message: 'ollama error ' + r.status } });
       const j = await r.json();

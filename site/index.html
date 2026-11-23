@@ -149,6 +149,10 @@
   <!-- Hometown → flag emoji helper (index cards + chat) -->
   <script src="/js/flag-from-hometown.js?v=1"></script>
 
+  <!-- Local live-chat router: every card and story ring opens the working
+       /live/ chat (Ollama + ComfyUI) instead of the static /chat page. -->
+  <script src="/js/grindroid-live-router.js?v=1"></script>
+
   <!-- Card click opens a modal instead of downloading the 1.26MB chat page.
        Progressive enhancement: the cards stay real links, so if this fails to
        load the grid behaves exactly as it did before. -->
@@ -4052,7 +4056,7 @@
           <span class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
           <span>Create</span>
         </a>
-        <a href="/free-nsfw-image-generator" class="nav-item">
+        <a href="/generate" class="nav-item">
           <span class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span>
           <span>Generate</span>
         </a>
@@ -4171,17 +4175,17 @@
         <!-- Payment Icons -->
         <div class="payment-icons">
           <!-- Visa -->
-          <img src="/_ext/cdn.selira.ai/payment-icons/visa-logo-white.webp" alt="Visa" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/visa-logo-white.webp" alt="Visa" class="payment-icon" width="48" height="32" loading="lazy">
           <!-- Mastercard -->
           <img src="/images/payment/mastercard-symbol.webp" alt="Mastercard" class="payment-icon" width="48" height="32" loading="lazy">
           <!-- Apple Pay -->
-          <img src="/_ext/cdn.selira.ai/payment-icons/apple-pay-icon.png" alt="Apple Pay" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/apple-pay-icon.png" alt="Apple Pay" class="payment-icon" width="48" height="32" loading="lazy">
           <!-- Google Pay -->
-          <img src="/_ext/cdn.selira.ai/payment-icons/google-pay-mark.png" alt="Google Pay" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/google-pay-mark.png" alt="Google Pay" class="payment-icon" width="48" height="32" loading="lazy">
           <!-- Bitcoin -->
-          <img src="/_ext/cdn.selira.ai/payment-icons/bitcoin-selira-ai.webp" alt="Bitcoin" class="payment-icon" width="48" height="32" loading="lazy">
-          <img src="/_ext/cdn.selira.ai/payment-icons/visa-secure.png" alt="Visa Secure" class="payment-icon" width="48" height="32" loading="lazy">
-          <img src="/_ext/cdn.selira.ai/payment-icons/mastercard-secure.png" alt="Mastercard Identity Check" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/bitcoin-selira-ai.webp" alt="Bitcoin" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/visa-secure.png" alt="Visa Secure" class="payment-icon" width="48" height="32" loading="lazy">
+          <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/mastercard-secure.png" alt="Mastercard Identity Check" class="payment-icon" width="48" height="32" loading="lazy">
         </div>
       
       
@@ -4504,12 +4508,25 @@
 
         </div>
 
-        <section id="grindroid-display-section"></section>
+        <section id="grindroid-display-section" style="display:none!important"></section>
         <div class="characters-grid" id="charactersGrid">
           <!-- INSTANT LOAD: 17 hardcoded companions, NSFW-gated cards spread across positions 2/5/7/9/12/15 -->
+          <!-- FEATURED: Mia Reyes 24yo NSFW -->
+          <a href="/chat?char=mia-reyes-24" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="mia-reyes-24" data-chats-filled="1" style="text-decoration: none; color: inherit;">
+            <img src="/images/avatars/mia-reyes-24.png?v=2" class="character-image" width="400" height="380" alt="Mia Reyes" loading="lazy" style="object-fit:cover;width:100%;display:block;">
+            <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
+              <div class="nsfw-blur-overlay-badge">18+ Only</div>
+              <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+              <div class="nsfw-blur-overlay-text">Take a peek?</div>
+              <div class="nsfw-blur-overlay-desc">NSFW Content</div>
+              <button type="button" class="nsfw-blur-overlay-btn"><span>Show</span></button>
+            </div>
+            <div class="character-info"><h3 class="character-name">Mia Reyes <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 24</span></div><span class="stat-badges"><span class="stat-badge">24</span></span><p class="character-description">24-year-old playful, confident muse who knows exactly what she wants - and isn't shy about it.</p><div class="character-tags"></div></div>
+          </a>
+
           <!-- 4. Ruby Green (no blur) -->
           <a href="/chat?char=layla-haddad-1790949992960" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="layla-haddad-1790949992960" data-video-url="/_remake/media/clip-6d160402.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790949987759_5bf0c1c1-44d5-4112-95b7-959c2f5938cd.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6d160402.mp4" alt="Layla Haddad" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790949987759_5bf0c1c1-44d5-4112-95b7-959c2f5938cd.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6d160402.mp4" alt="Layla Haddad" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4522,7 +4539,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=sofia-ferrari-1782911263031" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-d1abd8c2.mp4" data-slug="sofia-ferrari-1782911263031" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1782911249131_9fb046f9-1769-4be5-8efb-b1de63a0aa89.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-d1abd8c2.mp4" alt="Sofia Ferrari" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782911249131_9fb046f9-1769-4be5-8efb-b1de63a0aa89.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-d1abd8c2.mp4" alt="Sofia Ferrari" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4537,7 +4554,7 @@
                See the note on ava-jackson in nsfwPreviewVideoSlugs — the static
                cards do not read that list, so it has to be stated here too. -->
           <a href="/chat?char=addison-williams-1777974998062" class="character-card" data-companion-type="realistic" data-nsfw="true" data-slug="addison-williams-1777974998062" data-video-url="/_remake/media/clip-0683e83e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786162313316_1786162313316.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-0683e83e.mp4" alt="Addison Williams" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786162313316_1786162313316.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-0683e83e.mp4" alt="Addison Williams" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4549,7 +4566,7 @@
             <div class="character-info"><h3 class="character-name">Addison Williams</h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1195</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1784</span></span><p class="character-description">With blends soft sweetness with fearless honesty — softness is her strength, mischief her habit, and she always wants the next chapter.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=valeria-cruz-1790798777180" class="character-card" data-nsfw="true" data-companion-type="semi-realistic" data-slug="valeria-cruz-1790798777180" data-video-url="/_remake/media/clip-5d584942.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790798769340_9fc7ccb3-7526-49f8-b755-f527bdb82600.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-5d584942.mp4" alt="Valeria Cruz" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790798769340_9fc7ccb3-7526-49f8-b755-f527bdb82600.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-5d584942.mp4" alt="Valeria Cruz" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4561,7 +4578,7 @@
             <div class="character-info"><h3 class="character-name">Valeria Cruz 🇪🇸 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 922</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 860</span></span><p class="character-description">Valeria Cruz greets the world like it is hers to charm — she loves a bold take and a bolder outfit, and she remembers what you did last summer.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=mei-lin-1790950016827" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="mei-lin-1790950016827" data-video-url="/_remake/media/clip-b22be3d6.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790950011383_aab28af7-5e6c-4888-8f7c-4419663f6871.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b22be3d6.mp4" alt="Mei Lin" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790950011383_aab28af7-5e6c-4888-8f7c-4419663f6871.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b22be3d6.mp4" alt="Mei Lin" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4574,7 +4591,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=hazel-ramirez-1778585323701" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="hazel-ramirez-1778585323701" data-video-url="/_remake/media/clip-3cb6d446.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1778585265088_090bb4e4-1503-4644-ad4c-79614e6097dc-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3cb6d446.mp4" alt="Hazel Ramirez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1778585265088_090bb4e4-1503-4644-ad4c-79614e6097dc-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3cb6d446.mp4" alt="Hazel Ramirez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4587,7 +4604,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=harper-sanchez-1778588913567" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="harper-sanchez-1778588913567" data-video-url="/_remake/media/clip-42243486.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1778588907068_2dd33224-82dc-4df4-aca3-7fb6fa7f527a-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-42243486.mp4" alt="Harper Sanchez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1778588907068_2dd33224-82dc-4df4-aca3-7fb6fa7f527a-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-42243486.mp4" alt="Harper Sanchez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4600,7 +4617,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=freya-lindqvist-1790798788907" class="character-card" data-nsfw="true" data-companion-type="semi-realistic" data-slug="freya-lindqvist-1790798788907" data-video-url="/_remake/media/clip-3a470096.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790798782517_c7d82dc9-88d4-403c-b5c2-78e1e062ab58.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3a470096.mp4" alt="Freya Lindqvist" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790798782517_c7d82dc9-88d4-403c-b5c2-78e1e062ab58.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3a470096.mp4" alt="Freya Lindqvist" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4612,7 +4629,7 @@
             <div class="character-info"><h3 class="character-name">Freya Lindqvist 🇩🇰 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 29</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 670</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1537</span></span><p class="character-description">Freya writes her own rules and invites you in — every reply feels like a dare wrapped in a smile, and she turns maybes into lets-go.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=ji-woo-han-1790950028523" class="character-card" data-nsfw="true" data-companion-type="semi-realistic" data-slug="ji-woo-han-1790950028523" data-video-url="/_remake/media/clip-307059a2.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790950022262_5af1a4c0-2b3f-4c23-985b-a13cadfae0c1.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-307059a2.mp4" alt="Ji-woo Han" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790950022262_5af1a4c0-2b3f-4c23-985b-a13cadfae0c1.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-307059a2.mp4" alt="Ji-woo Han" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4624,7 +4641,7 @@
             <div class="character-info"><h3 class="character-name">Ji-woo Han 🇰🇷 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 29</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 468</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1053</span></span><p class="character-description">Ji keeps a comeback ready for every tease — her eyes promise trouble and her heart means well, and she never repeats the same night twice.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=mara-1760100533925" class="character-card" data-companion-type="realistic" data-nsfw="true" data-video-url="/_remake/media/clip-6f99e54e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786770446008_1786770446008.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6f99e54e.mp4" alt="Mara" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786770446008_1786770446008.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6f99e54e.mp4" alt="Mara" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4637,7 +4654,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=ava-adams-1777968347130" class="character-card" data-video-url="/_remake/media/clip-6c4eccc6.mp4" data-companion-type="realistic" data-nsfw="true" data-slug="ava-adams-1777968347130" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786217448091_1786217448091.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6c4eccc6.mp4" alt="Ava Adams" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786217448091_1786217448091.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6c4eccc6.mp4" alt="Ava Adams" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4649,7 +4666,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=shauna-grant-1782911662013" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-62bba0ca.mp4" data-slug="shauna-grant-1782911662013" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1782911706487_552a8c92-cb8f-4cb1-8f23-bb77986d8c1d.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-62bba0ca.mp4" alt="Shauna Grant" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782911706487_552a8c92-cb8f-4cb1-8f23-bb77986d8c1d.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-62bba0ca.mp4" alt="Shauna Grant" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Shauna Grant 🇯🇲 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 40</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 879</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1960</span></span><p class="character-description">Shauna Grant owns every room with quiet magnetism — she turns small talk into inside jokes fast, and she shows love in the small details.</p><div class="character-tags"></div></div>
           </a>
           <script>
@@ -4684,7 +4701,7 @@
           </script>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=nadia-volkova-1790950005158" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="nadia-volkova-1790950005158" data-video-url="/_remake/media/clip-635bb88a.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790949999427_69f1069c-9037-4f01-a294-cb39ae2933f2.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-635bb88a.mp4" alt="Nadia Volkova" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790949999427_69f1069c-9037-4f01-a294-cb39ae2933f2.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-635bb88a.mp4" alt="Nadia Volkova" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4696,7 +4713,7 @@
             <div class="character-info"><h3 class="character-name">Nadia Volkova 🇭🇺 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 33</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 942</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 794</span></span><p class="character-description">Nadia keeps warmth tucked behind a sly grin — she turns small talk into inside jokes fast, and once she likes you, she is all in.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=ruby-green-1777370560484" class="character-card" data-companion-type="realistic" data-nsfw="true" data-slug="ruby-green-1777370560484" data-video-url="/_remake/media/clip-1ed4fde6.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1787312422217_ruby-green-sauna-poster.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-1ed4fde6.mp4" alt="Ruby Green" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1787312422217_ruby-green-sauna-poster.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-1ed4fde6.mp4" alt="Ruby Green" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4709,7 +4726,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=zara-mensah-1790950038919" class="character-card" data-nsfw="true" data-companion-type="semi-realistic" data-slug="zara-mensah-1790950038919" data-video-url="/_remake/media/clip-5e86cc6e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790950033999_edb06d12-57f2-4ed4-a438-92d42ed40b46.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-5e86cc6e.mp4" alt="Zara Mensah" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790950033999_edb06d12-57f2-4ed4-a438-92d42ed40b46.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-5e86cc6e.mp4" alt="Zara Mensah" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4721,12 +4738,12 @@
             <div class="character-info"><h3 class="character-name">Zara Mensah 🇬🇭 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 28</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 488</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 645</span></span><p class="character-description">Zara's brings sunshine with a side of chaos — she turns small talk into inside jokes fast, and every hello feels like coming back.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=ava-jackson-1760126953363" class="character-card" data-nsfw="true" data-companion-type="realistic" data-video-url="/_remake/media/clip-941cfe22.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1785759297624_1785759297624.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-941cfe22.mp4" alt="Ava Jackson" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1785759297624_1785759297624.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-941cfe22.mp4" alt="Ava Jackson" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="character-info"><h3 class="character-name">Ava Jackson 🇺🇸 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 28</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1036</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1547</span></span><p class="character-description">Ava Jackson keeps a comeback ready for every tease — softness is her strength, mischief her habit, and she holds nothing back once trusted.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=hazel-adams-1777968615683" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="hazel-adams-1777968615683" data-video-url="/_remake/media/clip-60ad38ca.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1785717372842_1785717372842.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-60ad38ca.mp4" alt="Hazel Adams" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1785717372842_1785717372842.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-60ad38ca.mp4" alt="Hazel Adams" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4739,13 +4756,13 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=nala-gustafsson" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-fc3a4116.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1791194538177_8fea9b1b-0d0c-44a0-a9b9-8b7bb3e3f62d.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-fc3a4116.mp4" alt="Nala Gustafsson" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1791194538177_8fea9b1b-0d0c-44a0-a9b9-8b7bb3e3f62d.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-fc3a4116.mp4" alt="Nala Gustafsson" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="character-info"><h3 class="character-name">Nala Gustafsson 🇨🇳 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 28</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 468</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 661</span></span><p class="character-description">Realistic friends are tuned for photoreal renders: ethnicity-aware features, configurable hair and body, sharp skin texture, soft natural light. Anime friends use anime image studios for crisp anime lines and archetype personalities (tsundere, yandere, kuudere, dandere). Both styles support the same spicy poses, outfits and scenes. Use the filter bar above to browse one or the other.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=ruby-davis-1769835494637" class="character-card" data-companion-type="realistic" data-nsfw="true" data-video-url="/_remake/media/clip-7843eb2e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786413511731_1786413511731.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-7843eb2e.mp4" alt="Ruby Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786413511731_1786413511731.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-7843eb2e.mp4" alt="Ruby Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4758,7 +4775,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=sofia-romano-1790950103801" class="character-card" data-nsfw="true" data-companion-type="semi-realistic" data-slug="sofia-romano-1790950103801" data-video-url="/_remake/media/clip-ca239b6e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1790950099545_62a5c861-fffc-4cf8-b558-7478c3187e7b.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-ca239b6e.mp4" alt="Sofia Romano" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1790950099545_62a5c861-fffc-4cf8-b558-7478c3187e7b.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-ca239b6e.mp4" alt="Sofia Romano" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4770,7 +4787,7 @@
             <div class="character-info"><h3 class="character-name">Sofia Romano 🇵🇹 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 35</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 611</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1817</span></span><p class="character-description">Sofia carries calm confidence and a sharp wit — her smile says she knows something you do not, and she makes sure you feel it too.</p><div class="character-tags"></div></div>
           </a>
           <a href="/chat?char=addison-park-1777241481763" class="character-card" data-nsfw="true" data-companion-type="realistic" data-video-url="/_remake/media/clip-09dffa9a.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1785386193277_1785386193277.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-09dffa9a.mp4" alt="Addison Park" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1785386193277_1785386193277.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-09dffa9a.mp4" alt="Addison Park" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4783,7 +4800,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=laura-1759918822012" class="character-card" data-companion-type="realistic" data-nsfw="true" data-video-url="/_remake/media/clip-64576902.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786779349942_1786779349942.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-64576902.mp4" alt="Laura" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786779349942_1786779349942.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-64576902.mp4" alt="Laura" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4796,7 +4813,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=victoria-sanchez-1777361136528" class="character-card" data-companion-type="realistic" data-nsfw="true" data-slug="victoria-sanchez-1777361136528" data-video-url="/_remake/media/clip-962abfde.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786452969325_1786452969325.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-962abfde.mp4" alt="Victoria Sanchez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786452969325_1786452969325.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-962abfde.mp4" alt="Victoria Sanchez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4809,12 +4826,12 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=rina-kusuma-1782912361266" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-78284832.mp4" data-slug="rina-kusuma-1782912361266" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1782912431791_273703af-5295-414d-9790-f20e94747b49.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-78284832.mp4" alt="Rina Kusuma" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782912431791_273703af-5295-414d-9790-f20e94747b49.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-78284832.mp4" alt="Rina Kusuma" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Rina Kusuma 🇮🇩 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 548</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1979</span></span><p class="character-description">Rina turns quiet evenings into small adventures — every reply feels like a dare wrapped in a smile, and she remembers what you did last summer.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=valentina-rossi" class="character-card" data-companion-type="realistic" data-nsfw="true" data-video-url="/_remake/media/clip-8f75d446.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786462202376_1786462202376.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8f75d446.mp4" alt="Valentina Rossi" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786462202376_1786462202376.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8f75d446.mp4" alt="Valentina Rossi" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4827,18 +4844,18 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=imani-grant-1782911675913" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-41893302.mp4" data-slug="imani-grant-1782911675913" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1782911717278_96abc95a-167a-432a-8e36-284104a77dc0.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-41893302.mp4" alt="Imani Grant" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782911717278_96abc95a-167a-432a-8e36-284104a77dc0.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-41893302.mp4" alt="Imani Grant" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Imani Grant 🇯🇲 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 45</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 594</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1737</span></span><p class="character-description">Imani Grant mixes playful teasing with genuine care — her charm sneaks up and stays all evening, and every hello feels like coming back.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=meera-ramirez" class="character-card" data-companion-type="anime" data-slug="meera-ramirez" data-video-url="/_remake/media/clip-ba0ef9e6.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1791194548419_53ffc48f-12fc-4ee2-b28e-f3c62d311123.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-ba0ef9e6.mp4" alt="Meera Ramirez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1791194548419_53ffc48f-12fc-4ee2-b28e-f3c62d311123.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-ba0ef9e6.mp4" alt="Meera Ramirez" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="character-info"><h3 class="character-name">Meera Ramirez 🇰🇷 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 27</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 643</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1487</span></span><p class="character-description">Addison Park makes ordinary moments feel cinematic — she makes time slow down when she leans in, and she always wants the next chapter.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=riley-liu-1778588537368" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="riley-liu-1778588537368" data-video-url="/_remake/media/clip-15b7f95a.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1778588499257_a1aef044-abed-4d72-bad7-9e38c0ab8902-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-15b7f95a.mp4" alt="Riley Liu" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1778588499257_a1aef044-abed-4d72-bad7-9e38c0ab8902-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-15b7f95a.mp4" alt="Riley Liu" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4851,13 +4868,13 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=dalia-rahman-1782908429565" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-80a9601a.mp4" data-nsfw="true" data-slug="dalia-rahman-1782908429565" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786422360202_1786422360202.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-80a9601a.mp4" alt="Dalia Rahman" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786422360202_1786422360202.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-80a9601a.mp4" alt="Dalia Rahman" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)"><div class="nsfw-blur-overlay-badge">18+ Only</div><div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div><div class="nsfw-blur-overlay-text">Take a peek?</div><div class="nsfw-blur-overlay-desc">NSFW Content</div><button type="button" class="nsfw-blur-overlay-btn"><span>Show</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div>
             <div class="character-info"><h3 class="character-name">Dalia Rahman</h3><div class="character-creator"><span>Age 21</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1004</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1587</span></span><p class="character-description">Dalia Rahman walks in like the room was waiting for her — she shows up bright even on the greyest day, and once she likes you, she is all in.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=madison-davis-1778590718651" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="madison-davis-1778590718651" data-video-url="/_remake/media/clip-3b36a852.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1778590708576_5e9ebba2-08eb-4b62-ba49-d0d39d3e94ae-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3b36a852.mp4" alt="Madison Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1778590708576_5e9ebba2-08eb-4b62-ba49-d0d39d3e94ae-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3b36a852.mp4" alt="Madison Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
@@ -4870,41 +4887,41 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=lily-young-1782908464809" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-6984b18e.mp4" data-slug="lily-young-1782908464809" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786870030664_1786870030664.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6984b18e.mp4" alt="Lily Young" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786870030664_1786870030664.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-6984b18e.mp4" alt="Lily Young" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Lily Young</h3><div class="character-creator"><span>Age 40</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 952</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1507</span></span><p class="character-description">With brings sunshine with a side of chaos — her smile says she knows something you do not, and she makes sure you feel it too.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=chiara-romano-1782911270675" class="character-card" data-video-url="/_remake/media/clip-38e68556.mp4" data-companion-type="anime" data-nsfw="true" data-slug="chiara-romano-1782911270675" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786464279356_1786464279356.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-38e68556.mp4" alt="Chiara Romano" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786464279356_1786464279356.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-38e68556.mp4" alt="Chiara Romano" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)"><div class="nsfw-blur-overlay-badge">18+ Only</div><div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div><div class="nsfw-blur-overlay-text">Take a peek?</div><div class="nsfw-blur-overlay-desc">NSFW Content</div><button type="button" class="nsfw-blur-overlay-btn"><span>Show</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div>
             <div class="character-info"><h3 class="character-name">Chiara Romano 🇮🇹 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 656</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1719</span></span><p class="character-description">Chiara mixes playful teasing with genuine care — she remembers the little things you forgot you said, and boredom does not survive around her.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=nadia-haddad-1782908473101" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-b6d0ba4e.mp4" data-nsfw="true" data-slug="nadia-haddad-1782908473101" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786870047424_1786870047424.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b6d0ba4e.mp4" alt="Nadia Haddad" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786870047424_1786870047424.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b6d0ba4e.mp4" alt="Nadia Haddad" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)"><div class="nsfw-blur-overlay-badge">18+ Only</div><div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div><div class="nsfw-blur-overlay-text">Take a peek?</div><div class="nsfw-blur-overlay-desc">NSFW Content</div><button type="button" class="nsfw-blur-overlay-btn"><span>Show</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div>
             <div class="character-info"><h3 class="character-name">Nadia Haddad</h3><div class="character-creator"><span>Age 55</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1006</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 2013</span></span><p class="character-description">Nadia keeps a comeback ready for every tease — softness is her strength, mischief her habit, and she shows love in the small details.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=grace-torres-1777369022535" class="character-card" data-nsfw="true" data-companion-type="realistic" data-slug="grace-torres-1777369022535" data-video-url="/_remake/media/clip-3ee40c8e.mp4" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1777457746458_3e0900ea-d3e6-44b3-99ae-f80308140981-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3ee40c8e.mp4" alt="Grace Torres" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1777457746458_3e0900ea-d3e6-44b3-99ae-f80308140981-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-3ee40c8e.mp4" alt="Grace Torres" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="video-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="8 5 19 12 8 19"></polygon></svg></div>
             <div class="character-info"><h3 class="character-name">Grace Torres 🇺🇸 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 354</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1706</span></span><p class="character-description">Grace Torres has the energy of a spark about to catch — she remembers the little things you forgot you said, and boredom does not survive around her.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=lily-smith-1782911239567" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-c84b725e.mp4" data-nsfw="true" data-slug="lily-smith-1782911239567" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1784345430894_d291c399-1ee0-400f-a6a1-1e44a46a1040.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-c84b725e.mp4" alt="Lily Smith" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1784345430894_d291c399-1ee0-400f-a6a1-1e44a46a1040.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-c84b725e.mp4" alt="Lily Smith" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)"><div class="nsfw-blur-overlay-badge">18+ Only</div><div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div><div class="nsfw-blur-overlay-text">Take a peek?</div><div class="nsfw-blur-overlay-desc">NSFW Content</div><button type="button" class="nsfw-blur-overlay-btn"><span>Show</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div>
             <div class="character-info"><h3 class="character-name">Lily Smith 🇬🇧 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 30</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1010</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 2061</span></span><p class="character-description">Lily runs on mischief, warmth and terrible puns — every reply feels like a dare wrapped in a smile, and she always finds the fun route.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=aurora-ricci-1782910277821" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-90623152.mp4" data-slug="aurora-ricci-1782910277821" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786940926980_1786940926980.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-90623152.mp4" alt="Aurora Ricci" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786940926980_1786940926980.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-90623152.mp4" alt="Aurora Ricci" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Aurora Ricci 🇮🇹 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 55</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 845</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 2062</span></span><p class="character-description">With blends soft sweetness with fearless honesty — softness is her strength, mischief her habit, and she always wants the next chapter.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=julia-de-boer-1782910912390" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-02693fbe.mp4" data-slug="julia-de-boer-1782910912390" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1786237404257_4aadf6e5-6a0e-420b-add3-3de0348d7eb2.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-02693fbe.mp4" alt="Julia de Boer" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1786237404257_4aadf6e5-6a0e-420b-add3-3de0348d7eb2.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-02693fbe.mp4" alt="Julia de Boer" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4916,7 +4933,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=savannah-wright-1777361034447" class="character-card" data-companion-type="realistic" data-nsfw="true" data-video-url="/_remake/media/clip-aaef91c6.mp4" data-slug="savannah-wright-1777361034447" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786690788799_1786690788799.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-aaef91c6.mp4" alt="Savannah Wright" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786690788799_1786690788799.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-aaef91c6.mp4" alt="Savannah Wright" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4928,12 +4945,12 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=maya-gunawan-1782912366150" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-795ee266.mp4" data-slug="maya-gunawan-1782912366150" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786953328787_1786953328787.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-795ee266.mp4" alt="Maya Gunawan" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786953328787_1786953328787.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-795ee266.mp4" alt="Maya Gunawan" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Maya Gunawan 🇮🇩 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 40</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 1088</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 2011</span></span><p class="character-description">Maya walks in like the room was waiting for her — she remembers the little things you forgot you said, and she shows love in the small details.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=zoe-wright-1777968432809" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-b85de80e.mp4" data-nsfw="true" data-slug="zoe-wright-1777968432809" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1785733036830_4ef4a1cb-36a3-480a-8ba1-e6d88be31996.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b85de80e.mp4" alt="Zoe Wright" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1785733036830_4ef4a1cb-36a3-480a-8ba1-e6d88be31996.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-b85de80e.mp4" alt="Zoe Wright" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4945,7 +4962,7 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=luna-smith-1777405374800" class="character-card" data-companion-type="anime" data-nsfw="true" data-video-url="/_remake/media/clip-7d252aca.mp4" data-slug="luna-smith-1777405374800" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786870118444_1786870118444.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-7d252aca.mp4" alt="Luna Smith" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786870118444_1786870118444.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-7d252aca.mp4" alt="Luna Smith" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4957,17 +4974,17 @@
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=riley-baker-1777370056858" class="character-card" data-nsfw="true" data-video-url="/_remake/media/clip-1b383c76.mp4" data-companion-type="realistic" data-slug="riley-baker-1777370056858" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1777462282511_8536be65-8ad1-40bd-bcba-93c419422789-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-1b383c76.mp4" alt="Riley Baker" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1777462282511_8536be65-8ad1-40bd-bcba-93c419422789-e1.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-1b383c76.mp4" alt="Riley Baker" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Riley Baker 🇺🇸 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 55</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 785</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1534</span></span><p class="character-description">Riley Baker lives for late-night talks and bold ideas — her energy pulls you in before you notice, and she never plays it safe for long.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=grace-baker-1777406160764" class="character-card" data-nsfw="true" data-companion-type="anime" data-video-url="/_remake/media/clip-8979be46.mp4" data-slug="grace-baker-1777406160764" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/generated-images/1786940965231_1786940965231.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8979be46.mp4" alt="Grace Baker" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/generated-images/1786940965231_1786940965231.webp" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8979be46.mp4" alt="Grace Baker" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="character-info"><h3 class="character-name">Grace Baker 🇮🇪 <span class="card-flag" style="font-size:0.85em;vertical-align:1px"></span></h3><div class="character-creator"><span>Age 40</span></div><span class="stat-badges"><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 507</span><span class="stat-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> 1696</span></span><p class="character-description">With flirts like it is an art form she mastered — her charm sneaks up and stays all evening, and boredom does not survive around her.</p><div class="character-tags"></div></div>
           </a>
           <!-- Meera Ramirez (regular) -->
           <a href="/chat?char=chloe-davis-1777968432168" class="character-card" data-companion-type="anime" data-video-url="/_remake/media/clip-8444c786.mp4" data-nsfw="true" data-slug="chloe-davis-1777968432168" data-chats-filled="1" style="text-decoration: none; color: inherit;">
-            <video poster="/_ext/cdn.selira.ai/anime-images/1786297917210_fb8d84b6-bc9a-4b38-8f62-4d957b899a1f.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8444c786.mp4" alt="Chloe Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
+            <video poster="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1786297917210_fb8d84b6-bc9a-4b38-8f62-4d957b899a1f.png" class="character-image card-preview-video" width="400" height="380" src="/_remake/media/clip-8444c786.mp4" alt="Chloe Davis" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="object-fit:cover;"></video>
             <div class="nsfw-blur-overlay" onclick="dismissNsfwBlur(event, this)">
               <div class="nsfw-blur-overlay-badge">18+ Only</div>
               <div class="nsfw-blur-overlay-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
@@ -4991,7 +5008,7 @@
         <div class="seo-section">
           <h2>What Is GrinDroid.ai?</h2>
           <p>GrinDroid.ai is your playful AI companion playground where you can chat unlimited with curated AI characters, generate custom images and videos of any companion in realistic or anime style, and scroll an endless NSFW TikTok-style feed. Trusted by 150,000+ users and rated 9.5/10 on CompanionGuide, GrinDroid combines memory-based conversations, face-consistent image generation, and built-in video generation in one browser-based platform with no app to download and no waitlist to join.</p>
-          <p>Unlike generic AI chatbots that forget you between sessions, every GrinDroid.ai companion has her own personality, backstory, age, hair, body type, and content filter, and she remembers your name, your kinks, your inside jokes, and the emotional context of every conversation. Looking for a romantic <a href="/ai-girlfriend" style="color: var(--accent); text-decoration: none;">AI girlfriend</a>, an <a href="/ai-18-plus-chat" style="color: var(--accent); text-decoration: none;">18+ adult chat partner</a>, an anime crush, or someone to roleplay any scenario you can imagine? Pick from our hand-picked list above, <a href="/create" style="color: var(--accent); text-decoration: none;">create your own custom companion</a> She mixes playful teasing with genuine care — her eyes promise trouble and her heart means well, and she always finds the fun route. <a href="/free-nsfw-image-generator" style="color: var(--accent); text-decoration: none;">free NSFW image and video generation</a>.</p>
+          <p>Unlike generic AI chatbots that forget you between sessions, every GrinDroid.ai companion has her own personality, backstory, age, hair, body type, and content filter, and she remembers your name, your kinks, your inside jokes, and the emotional context of every conversation. Looking for a romantic <a href="/ai-girlfriend" style="color: var(--accent); text-decoration: none;">AI girlfriend</a>, an <a href="/ai-18-plus-chat" style="color: var(--accent); text-decoration: none;">18+ adult chat partner</a>, an anime crush, or someone to roleplay any scenario you can imagine? Pick from our hand-picked list above, <a href="/create" style="color: var(--accent); text-decoration: none;">create your own custom companion</a> She mixes playful teasing with genuine care — her eyes promise trouble and her heart means well, and she always finds the fun route. <a href="/generate" style="color: var(--accent); text-decoration: none;">free NSFW image and video generation</a>.</p>
         </div>
 
         <div class="seo-section">
@@ -4999,7 +5016,7 @@
           <p><strong>1. Browse curated AI friends. Use the filters above to switch between realistic and anime, female and male, censored and uncensored. Each card shows the companion's name, age, chat count, and a short description so you know exactly who she is before you click.</strong></p>
           <p><strong>2. Say hi instantly. Click any friend to open the chat. Each one greets you with a personalized opening message tailored to her personality. You can chat with no sign-up for the first few messages, then create a free account to keep your history.</strong></p>
           <p><strong>3. Build a real connection. GrinDroid.ai uses an extracted-memory system: every important detail from your chats (your name, your preferences, shared moments, emotional state) is stored and surfaces in future conversations. The more you chat, the more personal it gets. Your AI girlfriend actually grows with you instead of resetting every session.</strong></p>
-          <p><strong>4. Generate custom images and videos.</strong> The built-in <a href="/free-nsfw-image-generator" style="color: var(--accent); text-decoration: none;">free NSFW AI image generator</a> turns any friend into custom adult images with FaceLock. Pick a pose, outfit and scene, and generate unfiltered realistic or anime images. One click turns any image into a 5-second spicy video.</p>
+          <p><strong>4. Generate custom images and videos.</strong> The built-in <a href="/generate" style="color: var(--accent); text-decoration: none;">free NSFW AI image generator</a> turns any friend into custom adult images with FaceLock. Pick a pose, outfit and scene, and generate unfiltered realistic or anime images. One click turns any image into a 5-second spicy video.</p>
           <p><strong>5. Create your own AI companion.</strong> Can't find your type? <a href="/create" style="color: var(--accent); text-decoration: none;">Create</a> a fully custom AI companion: pick sex, ethnicity, hair length and color, age, body proportions, art style, personality, and content filter. GrinDroid auto-generates her backstory, opening greetings, and avatar so she's ready to chat in 30 seconds.</p>
         </div>
 
@@ -5135,7 +5152,7 @@
               <span class="faq-icon"></span>
             </button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Yes. The built-in <a href="/free-nsfw-image-generator" style="color: var(--accent);">free NSFW image generator</a> uses advanced FaceLock to keep your friend's face consistent across every generation. Pick a pose, outfit and scene. Realistic images render at high resolution with hires sharpening pass, anime images use the anime model. Click <em>Animate</em> on any image to turn it into a 5-second spicy video. Images cost 1 credit, videos cost 10 credits.</p>
+              <p>Yes. The built-in <a href="/generate" style="color: var(--accent);">free NSFW image generator</a> uses advanced FaceLock to keep your friend's face consistent across every generation. Pick a pose, outfit and scene. Realistic images render at high resolution with hires sharpening pass, anime images use the anime model. Click <em>Animate</em> on any image to turn it into a 5-second spicy video. Images cost 1 credit, videos cost 10 credits.</p>
             </div></div>
           </div>
 
@@ -5266,7 +5283,7 @@
             <a href="/feed">Feed</a>
             <a href="/my-companions">My Circle</a>
             <a href="/create">Create</a>
-            <a href="/free-nsfw-image-generator">Generate</a>
+            <a href="/generate">Generate</a>
           </div>
           <div class="footer-column">
             <h4>Account</h4>
@@ -5569,13 +5586,13 @@
           <p class="footer-legal" style="flex:1 0 100%">Sria Digital carries calm confidence and a sharp wit — her smile says she knows something you do not, and she never plays it safe for long. <a href="#"><span class="__cf_email__" data-cfemail="e58d8089898aa59680898c9784cb848c">[email protected]</span></a></p>
           <p class="footer-billing-support" style="flex:1 0 100%">Our reads people fast and loves what she finds — her smile says she knows something you do not, and she dares you to keep up. <a href="#" target="_blank" rel="noopener">www.vtsup.com</a> · <a href="#"><span class="__cf_email__" data-cfemail="4a26233c2f393f3a3a25383e0a3c2f38253e2f2664292527">[email protected]</span></a></p>
           <div class="footer-payment-icons">
-            <img src="/_ext/cdn.selira.ai/payment-icons/visa-logo-white.webp" alt="Visa" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/visa-logo-white.webp" alt="Visa" class="footer-payment-icon" loading="lazy">
             <img src="/images/payment/mastercard-symbol.webp" alt="Mastercard" class="footer-payment-icon" loading="lazy">
-            <img src="/_ext/cdn.selira.ai/payment-icons/apple-pay-icon.png" alt="Apple Pay" class="footer-payment-icon" loading="lazy">
-            <img src="/_ext/cdn.selira.ai/payment-icons/google-pay-mark.png" alt="Google Pay" class="footer-payment-icon" loading="lazy">
-            <img src="/_ext/cdn.selira.ai/payment-icons/bitcoin-selira-ai.webp" alt="Bitcoin" class="footer-payment-icon" loading="lazy">
-            <img src="/_ext/cdn.selira.ai/payment-icons/visa-secure.png" alt="Visa Secure" class="footer-payment-icon" loading="lazy">
-            <img src="/_ext/cdn.selira.ai/payment-icons/mastercard-secure.png" alt="Mastercard Identity Check" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/apple-pay-icon.png" alt="Apple Pay" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/google-pay-mark.png" alt="Google Pay" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/bitcoin-selira-ai.webp" alt="Bitcoin" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/visa-secure.png" alt="Visa Secure" class="footer-payment-icon" loading="lazy">
+            <img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/mastercard-secure.png" alt="Mastercard Identity Check" class="footer-payment-icon" loading="lazy">
           </div>
         </div>
       </footer>
@@ -6573,11 +6590,11 @@
     // 18+ veil even though the companion is Uncensored, with a clothed still as poster
     // (their Avatar_URL is explicit, and the poster shows before the clip plays).
     const SFW_CARDS = {
-      'nala-gustafsson': '/_ext/cdn.selira.ai/anime-images/1791194538177_8fea9b1b-0d0c-44a0-a9b9-8b7bb3e3f62d.png',
-      'meera-ramirez': '/_ext/cdn.selira.ai/anime-images/1791194548419_53ffc48f-12fc-4ee2-b28e-f3c62d311123.png',
-      'shauna-grant-1782911662013': '/_ext/cdn.selira.ai/anime-images/1782911706487_552a8c92-cb8f-4cb1-8f23-bb77986d8c1d.webp',
-      'rina-kusuma-1782912361266': '/_ext/cdn.selira.ai/anime-images/1782912431791_273703af-5295-414d-9790-f20e94747b49.webp',
-      'imani-grant-1782911675913': '/_ext/cdn.selira.ai/anime-images/1782911717278_96abc95a-167a-432a-8e36-284104a77dc0.webp',
+      'nala-gustafsson': 'https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1791194538177_8fea9b1b-0d0c-44a0-a9b9-8b7bb3e3f62d.png',
+      'meera-ramirez': 'https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1791194548419_53ffc48f-12fc-4ee2-b28e-f3c62d311123.png',
+      'shauna-grant-1782911662013': 'https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782911706487_552a8c92-cb8f-4cb1-8f23-bb77986d8c1d.webp',
+      'rina-kusuma-1782912361266': 'https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782912431791_273703af-5295-414d-9790-f20e94747b49.webp',
+      'imani-grant-1782911675913': 'https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/anime-images/1782911717278_96abc95a-167a-432a-8e36-284104a77dc0.webp',
     };
     function cardVideoUrl(character) {
       if (SFW_CARDS[character.slug]) character.avatar = SFW_CARDS[character.slug];
@@ -7715,7 +7732,7 @@
                 <span style="color: var(--text-muted); font-size: 12px; margin: 0 7px;">·</span>
                 <a href="/pricing" style="color: var(--text-secondary);">View Credit Packs →</a>
                 <div class="story-gate-pay">
-                  ${PAY_ICONS.map(([f, alt]) => `<img src="/_ext/cdn.selira.ai/payment-icons/${f}" alt="${alt}">`).join('')}
+                  ${PAY_ICONS.map(([f, alt]) => `<img src="https://pub-cd0ecdd88b574a1e9102b94717d666b4.r2.dev/payment-icons/${f}" alt="${alt}">`).join('')}
                 </div>
               </div>
             </div>`;
@@ -12148,7 +12165,7 @@ Please be thorough and include important details from our conversations.`;
         </svg>
         <span>Create</span>
       </a>
-      <a href="/free-nsfw-image-generator" class="mobile-nav-item">
+      <a href="/generate" class="mobile-nav-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <polygon points="10 8 16 12 10 16 10 8"></polygon>
@@ -12356,6 +12373,6 @@ Please be thorough and include important details from our conversations.`;
 
   <script src="/js/curo-migration-popup.js?v=20260921a"></script>
 <script src="/js/trolly-config.js?v=5"></script>
-<script src="/js/trolly-upgrades.js?v=9"></script>
+<script src="/js/trolly-upgrades.js?v=10"></script>
 <script src="/js/grindroid-cards.js?v=1"></script>
 </body></html>
