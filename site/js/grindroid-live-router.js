@@ -193,6 +193,14 @@
     mo.observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
+  // Strong capture: story circles become usable motion cards that open /live/.
+  document.addEventListener('click', function (e) {
+    var story = e.target.closest && e.target.closest('.story-item[data-slug]');
+    if (!story) return;
+    if (e.target.closest('.story-gate, .story-gate-btn')) return;
+    storyClick(e);
+  }, true);
+
   // Poll for the first few seconds too (age gate + late injections).
   var n = 0;
   var t = setInterval(function () {
