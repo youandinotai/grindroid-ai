@@ -1,27 +1,98 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Create - Trolly.ai</title>
-<link rel="stylesheet" href="/css/selira-v2.css"><link rel="stylesheet" href="/css/trolly.css">
+<title>Create Your Own · GrinDroid</title>
 <style>
-  body{margin:0;background:#0b0710;color:#fff7fa;font-family:Inter,system-ui,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:32px 20px}
-  .card{background:#120a18;border:1px solid #3a2030;border-radius:16px;padding:24px;margin-top:18px}
-  a{color:#ff2e88} .btn{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,#ff2e88,#ff4d4d);color:#fff;text-decoration:none;border:1px solid #ff4d4d;font-weight:700}
-  h1{font-family:"Playfair Display",Georgia,serif;margin:0 0 8px} .muted{color:#cdbfd8}
-  .pill{display:inline-block;border:1px solid #ffd166;color:#ffd166;border-radius:999px;padding:4px 10px;font-size:12px;margin-bottom:10px}
+  :root{--bg:#0b0710;--panel:#1c1223;--line:#3a2030;--accent:#ff2e88;--text:#fff7fa;--muted:#b9a7c6}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(255,46,136,.16),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px 40px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:18px} .back{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none;font-size:20px}
+  h1{font-family:"Playfair Display",Georgia,serif;margin:0;font-size:34px} .sub{color:var(--muted);margin:4px 0 0}
+  .grid{display:grid;grid-template-columns:1fr 320px;gap:18px} @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:rgba(28,18,35,.92);border:1px solid var(--line);border-radius:20px;padding:18px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+  input,textarea,select{width:100%;background:#120a18;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)} textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--accent),#ff4d6d);color:#fff;text-decoration:none}
+  .btn.ghost{background:#24162f;border:1px solid var(--line)} .btn:disabled{opacity:.55}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .preview{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#120a18;border:1px solid var(--line)}
+  .status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px} .status.ok{color:#7dffb2} .status.err{color:#ff8a8a}
+  .note{font-size:12px;color:var(--muted);line-height:1.5}
 </style>
-</head><body>
-  <div class="wrap">
-    <div class="pill">Trolly.ai · Local</div>
-    <h1>Create</h1>
-    <p class="muted">This section is part of the Trolly.ai local experience. It stays on this device/site — no external redirects.</p>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="/">←</a><div><h1>Create Your Own</h1><p class="sub">Build a local companion. Saved to your GrinDroid character library.</p></div></div>
+  <div class="grid">
     <div class="card">
-      <p><strong>Status:</strong> Local placeholder for <code>/create</code>.</p>
-      <p class="muted">Core chat, explore, and the Trolly Upgrades panel (Vibe Mixer, Memory Vault, Story Arcs, Director Mode, Crossover) are available from the main experience.</p>
-      <a class="btn" href="/">Back to Explore</a> <a class="btn" href="/chat" style="margin-left:8px;background:#24162f">Open Chat</a>
+      <label>Name</label><input id="name" placeholder="Mia Reyes" value="Mia Reyes">
+      <div class="row">
+        <div><label>Age (21+)</label><input id="age" type="number" min="21" max="99" value="24"></div>
+        <div><label>Type</label><select id="type"><option value="nsfw">NSFW (21+)</option><option value="sfw">SFW</option></select></div>
+      </div>
+      <label>Description / scene</label><textarea id="desc">A 24-year-old playful, confident muse who knows exactly what she wants - and isn't shy about it.</textarea>
+      <label>Persona / system prompt</label><textarea id="persona">You are {{name}}, a {{age}}-year-old confident, flirty, playful adult woman. Stay fully in character, be immersive and consensual, never mention being an AI model. Use *asterisks* for actions.</textarea>
+      <label>Avatar image URL (optional)</label><input id="avatar" placeholder="/images/avatars/mia-reyes-24.png?v=2" value="/images/avatars/mia-reyes-24.png?v=2">
+      <div class="actions">
+        <button class="btn" id="saveBtn">Save character</button>
+        <button class="btn ghost" id="genBtn">Generate avatar</button>
+        <a class="btn ghost" id="chatBtn" href="/live/">Open chat</a>
+      </div>
+      <div class="status" id="status">Ready.</div>
+      <p class="note">Saved locally via <code>/v1/characters</code>. NSFW remains 21+ and consensual.</p>
+    </div>
+    <div class="card">
+      <label style="margin-top:0">Avatar preview</label>
+      <img id="preview" class="preview" src="/images/avatars/mia-reyes-24.png?v=2" alt="Avatar preview">
+      <p class="note" id="previewNote">Use a URL or generate one locally with ComfyUI.</p>
     </div>
   </div>
-  <script src="/js/trolly-config.js"></script>
-  <script src="/js/trolly-upgrades.js"></script>
-</body></html>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const API_BASE=(location.port==='4317'||location.port==='4320')?'http://127.0.0.1:42043':'';
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function status(msg,cls){const el=$('status');el.textContent=msg;el.className='status'+(cls?' '+cls:'');}
+function syncPreview(){ $('preview').src=$('avatar').value||'/images/avatars/mia-reyes-24.png?v=2'; updateChatLink(); }
+function updateChatLink(){
+  const p=new URLSearchParams({name:$('name').value,age:$('age').value,nsfw:$('type').value==='nsfw'?'true':'false',avatar:$('avatar').value,scene:$('desc').value,desc:$('desc').value});
+  $('chatBtn').href='/live/?'+p.toString();
+}
+['name','age','type','desc','avatar'].forEach(id=>$(id).addEventListener('input',()=>{ if(id==='avatar') syncPreview(); else updateChatLink(); }));
+$('avatar').addEventListener('change',syncPreview);
+async function save(){
+  const btn=$('saveBtn'); btn.disabled=true; status('Saving…');
+  try{
+    const body={name:$('name').value.trim(), age:Number($('age').value||24), nsfw:$('type').value==='nsfw', persona:$('persona').value.replace(/\{\{name\}\}/g,$('name').value).replace(/\{\{age\}\}/g,$('age').value), description:$('desc').value, avatar:$('avatar').value, triggerWords:$('name').value.toLowerCase()};
+    const r=await fetch(API_BASE+'/v1/characters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const txt=await r.text(); let j; try{j=JSON.parse(txt)}catch{throw new Error(txt.slice(0,180))}
+    if(!r.ok) throw new Error(j.error?.message||j.error||('HTTP '+r.status));
+    const id=j.data?.id; status('Saved: '+(id||'ok')+'. Opening chat…','ok');
+    const p=new URLSearchParams({char:id||'',name:body.name,age:String(body.age),nsfw:String(body.nsfw),avatar:body.avatar,scene:body.description,desc:body.description});
+    $('chatBtn').href='/live/?'+p.toString();
+  }catch(e){ status('Save failed: '+(e.message||e),'err'); }
+  finally{ btn.disabled=false; }
+}
+async function genAvatar(){
+  const btn=$('genBtn'); btn.disabled=true; status('Generating avatar on local ComfyUI…');
+  try{
+    const prompt=`score_9, score_8_up, photorealistic, portrait photo of a beautiful ${$('age').value} year old woman, ${$('desc').value}, elegant, tasteful, looking at viewer`;
+    const r=await fetch(API_BASE+'/v1/images/generations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,negative_prompt:'cartoon,anime,deformed,bad hands,child,minor,underage,text,watermark',size:'512x768',steps:14,cfg_scale:5.5,response_format:'b64_json'})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error?.message||('HTTP '+r.status));
+    const b64=j.data?.[0]?.b64_json; if(!b64) throw new Error('No image');
+    const url='data:image/png;base64,'+b64; $('preview').src=url; $('avatar').value=url.startsWith('data:') ? $('avatar').value : url; // keep existing url field manageable
+    $('previewNote').textContent='Generated locally. Save character to keep metadata; image is a data preview until you provide a persistent URL.';
+    status('Avatar generated (preview).','ok');
+  }catch(e){ status('Avatar generation failed: '+(e.message||e),'err'); }
+  finally{ btn.disabled=false; }
+}
+$('saveBtn').addEventListener('click',save);
+$('genBtn').addEventListener('click',genAvatar);
+updateChatLink();
+</script>
+</body>
+</html>
