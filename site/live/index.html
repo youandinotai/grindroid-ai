@@ -364,31 +364,36 @@
   // ---- rendering ----------------------------------------------------------
   function initials(name){ return (name||'?').trim().split(/\s+/).map(function(w){return w[0]||''}).slice(0,2).join('').toUpperCase(); }
   function avatarFallback(el,name){
+    if(!el) return;
     el.addEventListener('error',function once(){
       el.removeEventListener('error',once);
       var c=document.createElement('div');
       c.textContent=initials(name);
-      var s='display:grid;place-items:center;background:linear-gradient(135deg,#ff2e88,#7a1f52);color:#fff;font-weight:800;';
-      c.setAttribute('style',s+el.getAttribute('style')||s);
+      var base='display:grid;place-items:center;background:linear-gradient(135deg,#ff2e88,#7a1f52);color:#fff;font-weight:800;';
+      var prev=el.getAttribute('style')||'';
+      c.setAttribute('style',base+prev);
       c.className=el.className;
+      if(el.id) c.id=el.id;
       el.replaceWith(c);
     });
   }
 
   function paintHeader(){
-    $('headName').textContent = S.name;
-    $('headSub').textContent = 'online · ' + (S.age ? S.age + ' · ' : '') + (S.nsfw ? 'NSFW' : 'SFW');
-    $('heroName').textContent = S.name;
-    $('heroScene').textContent = S.scene || defaultScene();
-    $('heroImg').src = S.avatar || '';
-    $('headAv').src = S.avatar || '';
+    var setTxt=(id,v)=>{var e=$(id); if(e) e.textContent=v;};
+    var setSrc=(id,v)=>{var e=$(id); if(e && e.tagName==='IMG') e.src=v;};
+    setTxt('headName',S.name);
+    setTxt('headSub','online · ' + (S.age ? S.age + ' · ' : '') + (S.nsfw ? 'NSFW' : 'SFW'));
+    setTxt('heroName',S.name);
+    setTxt('heroScene',S.scene || defaultScene());
+    setSrc('heroImg',S.avatar || '');
+    setSrc('headAv',S.avatar || '');
     var b = [];
     if (S.age) b.push('<span class="badge">Age ' + esc(S.age) + '</span>');
     b.push('<span class="badge">' + esc(S.type) + '</span>');
     b.push(S.nsfw ? '<span class="badge nsfw">18+ NSFW</span>' : '<span class="badge gold">SFW</span>');
     b.push('<span class="badge">Local · private</span>');
-    $('heroBadges').innerHTML = b.join('');
-    if (!S.avatar) { $('heroImg').style.display='none'; $('hero').style.background='linear-gradient(135deg,#2a1533,#120a18)'; }
+    var hb=$('heroBadges'); if(hb) hb.innerHTML=b.join('');
+    if (!S.avatar) { var hi=$('heroImg'); if(hi) hi.style.display='none'; var he=$('hero'); if(he) he.style.background='linear-gradient(135deg,#2a1533,#120a18)'; }
     avatarFallback($('heroImg'),S.name); avatarFallback($('headAv'),S.name);
     document.title = S.name + ' · Chat';
   }
