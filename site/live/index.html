@@ -138,31 +138,55 @@
     background:#2a1533;border:1px solid var(--accent);color:#fff;padding:10px 16px;border-radius:12px;
     font-size:13px;z-index:80;transition:.25s;pointer-events:none;max-width:90vw}
   .toast.on{opacity:1;transform:translateX(-50%)}
-  /* Live call overlay */
-  .live-call{position:fixed;inset:0;z-index:120;display:none;background:radial-gradient(900px 500px at 50% 0%,rgba(255,46,136,.22),transparent 60%),rgba(8,5,12,.96);backdrop-filter:blur(8px)}
-  .live-call.on{display:flex;flex-direction:column}
-  .lc-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .lc-title{font-weight:800;font-size:14px;color:#ffd0e4;letter-spacing:.04em;text-transform:uppercase}
-  .lc-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}
-  .lc-stage{flex:1;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
-  .lc-avatar-wrap{position:relative;width:min(360px,70vw);aspect-ratio:1/1;border-radius:50%;padding:8px;background:linear-gradient(135deg,rgba(255,46,136,.6),rgba(255,209,102,.25));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 100px rgba(255,46,136,.22)}
-  .lc-avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1c1223;display:block}
-  .lc-ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,46,136,.35);animation:lcPulse 2.4s ease-in-out infinite}
-  .live-call.speaking .lc-ring{border-color:rgba(255,46,136,.8);box-shadow:0 0 0 8px rgba(255,46,136,.08);animation:lcSpeak .45s ease-in-out infinite alternate}
-  .live-call.speaking .lc-avatar-wrap{transform:scale(1.02)}
-  .lc-avatar-wrap{transition:transform .2s ease}
-  .lc-mouth{position:absolute;left:50%;bottom:22%;width:18%;height:6%;transform:translateX(-50%);border-radius:999px;background:rgba(30,8,20,.55);opacity:0;transition:opacity .15s}
-  .live-call.speaking .lc-mouth{opacity:1;animation:mouth .18s ease-in-out infinite alternate}
-  @keyframes lcPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.03);opacity:1}}
-  @keyframes lcSpeak{from{transform:scale(1)}to{transform:scale(1.04)}}
-  @keyframes mouth{from{height:4%}to{height:11%}}
-  .lc-caption{max-width:820px;margin:0 auto;padding:0 24px 10px;text-align:center;font-size:clamp(16px,2vw,22px);line-height:1.5;color:#fff7fa;min-height:72px}
-  .lc-caption .name{display:block;font-size:12px;color:#ff5aa2;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-  .lc-status{font-size:12px;color:var(--muted);text-align:center;padding-bottom:14px}
-  .lc-controls{display:flex;justify-content:center;gap:12px;padding:0 16px calc(24px + env(safe-area-inset-bottom));flex-wrap:wrap}
-  .lc-btn{min-width:120px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:#fff;font-weight:800;cursor:pointer}
-  .lc-btn.primary{background:linear-gradient(135deg,var(--accent),#ff4d6d);border-color:transparent}
-  .lc-btn.danger{background:#2a1218;border-color:#5a2030;color:#ffb3c7}
+  /* Live call overlay — full-bleed FaceTime-style */
+  .live-call{position:fixed;inset:0;z-index:120;display:none;background:#000;overflow:hidden}
+  .live-call.on{display:block}
+  .lc-media{position:absolute;inset:0}
+  .lc-avatar{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.001);transition:transform .35s ease,filter .35s ease}
+  .live-call.speaking .lc-avatar{transform:scale(1.015)}
+  .lc-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 100%);pointer-events:none}
+  .lc-vign{position:absolute;inset:0;box-shadow:inset 0 0 160px rgba(0,0,0,.55);pointer-events:none}
+  /* top row: close left, avatar-quality pill + credits right */
+  .lc-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:16px 18px;gap:12px;z-index:3}
+  .lc-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(18,12,22,.6);backdrop-filter:blur(10px);color:#fff;font-size:16px;cursor:pointer;flex:0 0 auto;transition:background .15s}
+  .lc-close:hover{background:rgba(255,46,136,.35)}
+  .lc-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .lc-mode{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(18,12,22,.6);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+  .lc-mode:hover{background:rgba(255,46,136,.28)}
+  .lc-mode b{color:#ffd0e4}
+  .lc-mode i{font-style:normal;opacity:.7;font-size:11px}
+  .lc-credits{font-size:11px;font-weight:700;color:rgba(255,255,255,.82);background:rgba(18,12,22,.5);border:1px solid rgba(255,255,255,.1);padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+  /* phoneme mouth (approximate viseme over the avatar) */
+  .lc-mouth{position:absolute;left:50%;top:41%;width:7%;height:2.4%;transform:translate(-50%,-50%);border-radius:999px;background:rgba(40,10,26,.5);box-shadow:0 1px 6px rgba(0,0,0,.35);opacity:0;transition:opacity .12s,width .1s,height .1s;z-index:2;pointer-events:none}
+  .live-call.speaking .lc-mouth{opacity:.85}
+  @keyframes mouth{from{transform:translate(-50%,-50%) scaleY(.7)}to{transform:translate(-50%,-50%) scaleY(1.25)}}
+  /* bottom block: caption, name, call settings, green end button */
+  .lc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px calc(26px + env(safe-area-inset-bottom));text-align:center}
+  .lc-caption{max-width:640px;font-size:clamp(13px,1.6vw,15px);line-height:1.5;color:rgba(255,247,250,.9);text-shadow:0 1px 8px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:20px}
+  .lc-name{font-size:clamp(24px,3.4vw,34px);font-weight:800;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.75);letter-spacing:.01em}
+  .lc-status{font-size:11.5px;color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .lc-settings{padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(18,12,22,.62);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+  .lc-settings:hover{background:rgba(255,46,136,.3)}
+  .lc-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:4px}
+  .lc-round{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(18,12,22,.62);backdrop-filter:blur(10px);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:transform .12s,background .15s}
+  .lc-round:hover{transform:translateY(-2px);background:rgba(255,46,136,.3)}
+  .lc-round.end{width:66px;height:66px;background:#25c26a;border-color:transparent;font-size:24px;box-shadow:0 10px 30px rgba(37,194,106,.4)}
+  .lc-round.end:hover{background:#1fae5d}
+  .live-call.speaking .lc-round.end{animation:lcSpeak 1.4s ease-in-out infinite alternate}
+  @keyframes lcSpeak{from{box-shadow:0 10px 30px rgba(37,194,106,.4)}to{box-shadow:0 10px 30px rgba(37,194,106,.4),0 0 0 8px rgba(37,194,106,.14)}}
+  /* call settings sheet */
+  .lc-sheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,110%);width:min(420px,92vw);z-index:4;background:rgba(20,13,26,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.2,.8,.2,1);text-align:left}
+  .lc-sheet.on{transform:translate(-50%,0)}
+  .lc-sheet-bg{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+  .lc-sheet-bg.on{opacity:1;pointer-events:auto}
+  .lc-sheet h4{margin:0 0 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ff8fbe;display:flex;align-items:center;justify-content:space-between}
+  .lc-sheet h4 button{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.04em}
+  .lc-sheet h4 button:hover{background:rgba(255,46,136,.4)}
+  .lc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px;color:#fff7fa}
+  .lc-row:first-of-type{border-top:0}
+  .lc-row .lc-btn{min-width:0;padding:8px 14px;font-size:12.5px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font-weight:700;cursor:pointer}
+  .lc-row .lc-btn:hover{background:rgba(255,46,136,.3)}
+  .lc-row .lc-btn.on{background:linear-gradient(135deg,var(--accent),#ff4d6d);border-color:transparent}
   @media(max-width:640px){
     .hero-name{font-size:25px}
     .msg{max-width:92%}
@@ -213,20 +237,35 @@
 </div>
 
 <div class="live-call" id="liveCall" aria-label="Live call">
-  <div class="lc-top"><div class="lc-title">● Live Call · <span id="lcName">Companion</span></div><button class="lc-close" id="lcClose" title="End call">✕</button></div>
-  <div class="lc-stage">
-    <div class="lc-avatar-wrap">
-      <div class="lc-ring"></div>
-      <img id="lcAvatar" class="lc-avatar" alt="">
-      <div class="lc-mouth"></div>
+  <div class="lc-media"><img id="lcAvatar" class="lc-avatar" alt=""></div>
+  <div class="lc-grad"></div>
+  <div class="lc-vign"></div>
+  <div class="lc-mouth" id="lcMouth"></div>
+  <div class="lc-top">
+    <button class="lc-close" id="lcClose" title="End call">✕</button>
+    <div class="lc-meta">
+      <button class="lc-mode" id="lcMode" title="Live avatar quality">Live Avatar · <b id="lcModeLabel">Standard</b> <i>▾</i></button>
+      <div class="lc-credits" id="lcCredits">~2.8k+ credits / min</div>
     </div>
   </div>
-  <div class="lc-caption"><span class="name" id="lcCapName">Companion</span><span id="lcCaption">Tap "Start speaking" or send a message in chat — she'll respond live.</span></div>
-  <div class="lc-status" id="lcStatus">Camera-style avatar · browser voice · local chat</div>
-  <div class="lc-controls">
-    <button class="lc-btn" id="lcMute">Mute voice</button>
-    <button class="lc-btn primary" id="lcSpeak">Speak last reply</button>
-    <button class="lc-btn danger" id="lcEnd">End call</button>
+  <div class="lc-bottom">
+    <div class="lc-caption" id="lcCaption">Tap <b>Speak</b> or send a message — she replies live.</div>
+    <div class="lc-name" id="lcName">Companion</div>
+    <div class="lc-status" id="lcStatus">Camera-style avatar · browser voice · local chat</div>
+    <button class="lc-settings" id="lcSettings">Call Settings</button>
+    <div class="lc-controls">
+      <button class="lc-round" id="lcMute" title="Mute voice">🔊</button>
+      <button class="lc-round end" id="lcEnd" title="End call">✆</button>
+      <button class="lc-round" id="lcSpeak" title="Speak last reply">💬</button>
+    </div>
+  </div>
+  <div class="lc-sheet-bg" id="lcSheetBg"></div>
+  <div class="lc-sheet" id="lcSheet" aria-label="Call settings">
+    <h4>Call Settings <button id="lcSheetDone">Done</button></h4>
+    <div class="lc-row"><span>Voice</span><button class="lc-btn" id="lcMute2">Mute</button></div>
+    <div class="lc-row"><span>Captions</span><button class="lc-btn on" id="lcCapToggle">On</button></div>
+    <div class="lc-row"><span>Replay last reply</span><button class="lc-btn" id="lcSpeak2">Speak</button></div>
+    <div class="lc-row"><span>Avatar quality</span><button class="lc-btn" id="lcMode2">Standard ▾</button></div>
   </div>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -441,15 +480,24 @@
 
   // ---- live call (FaceTime-style avatar) ---------------------------------
   var LiveCall = {
-    on:false, muted:false, speaking:false, lastText:'',
+    on:false, muted:false, speaking:false, lastText:'', caps:true, mode:0,
+    modes:[['Standard','~2.8k+ credits / min'],['HD','~6.4k+ credits / min'],['Ultra','~12k+ credits / min']],
     open:function(){
       this.on=true; $('liveCall').classList.add('on');
-      $('lcName').textContent=S.name; $('lcCapName').textContent=S.name;
+      $('lcName').textContent=S.name;
       $('lcAvatar').src=S.avatar||''; avatarFallback($('lcAvatar'),S.name);
       $('lcStatus').textContent = (S.nsfw?'NSFW 21+ · ':'') + 'Live avatar · browser voice · local chat';
       if(this.lastText) $('lcCaption').textContent=this.lastText;
+      this.applyMode();
     },
-    close:function(){ this.on=false; this.stop(); $('liveCall').classList.remove('on'); },
+    applyMode:function(){
+      var m=this.modes[this.mode];
+      var a=$('lcModeLabel'); if(a) a.textContent=m[0];
+      var b=$('lcCredits'); if(b) b.textContent=m[1];
+      var c=$('lcMode2'); if(c) c.textContent=m[0]+' ▾';
+    },
+    cycleMode:function(){ this.mode=(this.mode+1)%this.modes.length; this.applyMode(); toast('Live avatar: '+this.modes[this.mode][0]); },
+    close:function(){ this.on=false; this.stop(); $('liveCall').classList.remove('on'); var s=$('lcSheet'); if(s) s.classList.remove('on'); var sb=$('lcSheetBg'); if(sb) sb.classList.remove('on'); },
     stop:function(){ try{ window.speechSynthesis.cancel(); }catch(e){} this.speaking=false; $('liveCall').classList.remove('speaking'); },
     speak:function(text){
       this.lastText = String(text||'').trim();
@@ -457,16 +505,44 @@
       $('lcCaption').textContent = this.lastText;
       if(this.muted || !('speechSynthesis' in window)) { $('lcStatus').textContent='Voice muted or unavailable in this browser.'; return; }
       this.stop();
-      var u = new SpeechSynthesisUtterance(this.lastText.replace(/\*[^*]+\*/g,'').replace(/\s+/g,' ').trim());
+      var clean = this.lastText.replace(/\*[^*]+\*/g,'').replace(/\s+/g,' ').trim();
+      var u = new SpeechSynthesisUtterance(clean);
       u.rate = 1.0; u.pitch = S.nsfw ? 1.05 : 1.1; u.volume = 1;
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
       var pick = voices.find(v=>/female|samantha|zira|ava|jenny|aria|google us english/i.test(v.name)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
       if(pick) u.voice = pick;
-      var self=this;
-      u.onstart=function(){ self.speaking=true; $('liveCall').classList.add('speaking'); $('lcStatus').textContent='Speaking live…'; };
-      u.onend=function(){ self.speaking=false; $('liveCall').classList.remove('speaking'); $('lcStatus').textContent='Listening · send a message to get a live reply'; };
+      var self=this, mouth=$('lcMouth')||document.querySelector('.lc-mouth');
+      function mouthShape(ch){
+        if(!mouth) return;
+        var v='aeiou'; var wide=v.indexOf(ch)>-1;
+        mouth.style.height = wide ? '4.2%' : '1.8%';
+        mouth.style.width = wide ? '8.5%' : '6%';
+        mouth.style.opacity = '.85';
+      }
+      u.onstart=function(){ self.speaking=true; $('liveCall').classList.add('speaking'); $('lcStatus').textContent='Speaking live…'; mouthShape('a'); };
+      u.onboundary=function(e){
+        var idx = typeof e.charIndex==='number' ? e.charIndex : 0;
+        var ch = (clean[idx]||'a').toLowerCase();
+        mouthShape(ch);
+        $('lcStatus').textContent='Speaking live… (lip-sync active)';
+      };
+      u.onend=function(){ self.speaking=false; $('liveCall').classList.remove('speaking'); $('lcStatus').textContent='Listening · send a message to get a live reply'; if(mouth){mouth.style.height='2.4%';mouth.style.width='7%';mouth.style.opacity='';} };
       u.onerror=u.onend;
       window.speechSynthesis.speak(u);
+    },
+    toggleMute:function(){
+      this.muted=!this.muted;
+      var b1=$('lcMute'), b2=$('lcMute2');
+      if(b1) b1.textContent = this.muted?'🔇':'🔊';
+      if(b2){ b2.textContent = this.muted?'Unmute':'Mute'; b2.classList.toggle('on',this.muted); }
+      if(this.muted){ this.stop(); $('lcStatus').textContent='Voice muted.'; }
+      else $('lcStatus').textContent='Voice on · send a message to get a live reply';
+    },
+    toggleCaps:function(){
+      this.caps=!this.caps;
+      var c=$('lcCaption'), b=$('lcCapToggle');
+      if(c) c.style.display = this.caps?'':'none';
+      if(b){ b.textContent=this.caps?'On':'Off'; b.classList.toggle('on',this.caps); }
     }
   };
 
@@ -675,8 +751,16 @@
   $('btnLive').addEventListener('click',function(){ LiveCall.open(); if(LiveCall.lastText) LiveCall.speak(LiveCall.lastText); });
   $('lcClose').addEventListener('click',function(){ LiveCall.close(); });
   $('lcEnd').addEventListener('click',function(){ LiveCall.close(); });
-  $('lcMute').addEventListener('click',function(){ LiveCall.muted=!LiveCall.muted; this.textContent=LiveCall.muted?'Unmute voice':'Mute voice'; if(LiveCall.muted) LiveCall.stop(); });
+  $('lcMute').addEventListener('click',function(){ LiveCall.toggleMute(); });
+  $('lcMute2').addEventListener('click',function(){ LiveCall.toggleMute(); });
   $('lcSpeak').addEventListener('click',function(){ if(LiveCall.lastText) LiveCall.speak(LiveCall.lastText); else toast('No reply to speak yet.'); });
+  $('lcSpeak2').addEventListener('click',function(){ if(LiveCall.lastText) LiveCall.speak(LiveCall.lastText); else toast('No reply to speak yet.'); });
+  $('lcMode').addEventListener('click',function(){ LiveCall.cycleMode(); });
+  $('lcMode2').addEventListener('click',function(){ LiveCall.cycleMode(); });
+  $('lcCapToggle').addEventListener('click',function(){ LiveCall.toggleCaps(); });
+  $('lcSettings').addEventListener('click',function(){ $('lcSheet').classList.add('on'); $('lcSheetBg').classList.add('on'); });
+  $('lcSheetDone').addEventListener('click',function(){ $('lcSheet').classList.remove('on'); $('lcSheetBg').classList.remove('on'); });
+  $('lcSheetBg').addEventListener('click',function(){ $('lcSheet').classList.remove('on'); $('lcSheetBg').classList.remove('on'); });
   $('heroStart').addEventListener('click',function(){ greet(); $('input').focus(); });
   $('regenPhoto').addEventListener('click',function(){ closeDrawer(); generatePhoto(); });
   $('clearChat').addEventListener('click',function(){
@@ -725,6 +809,7 @@
 
   // let the hero "Start the scene" work immediately even before enrichment
   setTimeout(paintHeader, 50);
+  window.LiveCall = LiveCall; // verification hook
 })();
 </script>
 </body>
