@@ -1,6 +1,9 @@
 node_modules/
 .vercel
 .DS_Store
+# Environment / credential files — never commit
+.env
+.env.*
 # Working files that are large or private: the response recording, raw screenshots, the passcode.
 remake/.cache/
 remake/original/
